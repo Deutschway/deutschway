@@ -146,7 +146,7 @@ const APPLIANCES = [
 const PRESETS = [
   { id: "basico", label: "Internet y luces", devices: ["router", "luces"] },
   { id: "trabajo", label: "Trabajo", devices: ["router", "luces", "laptop"] },
-  { id: "nevera", label: "Nevera prendida", devices: ["router", "luces", "nevera"] },
+  { id: "nevera", label: "Nevera", devices: ["router", "luces", "nevera"] },
 ];
 
 const FRIDGE_NOTE =

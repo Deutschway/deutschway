@@ -9,11 +9,11 @@
   <meta property="og:description" content="Calcula qué estación necesitas, cuántas horas reales te rinde y cotiza por WhatsApp. Envíos a toda Venezuela.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
-  <title>Deutschway — Energía de respaldo exacta para tu casa</title>
+  <title>Deutschway — Tu casa nunca se apaga</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -56,51 +56,81 @@
     <section class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="pill"><i aria-hidden="true"></i> Respaldo energético · Venezuela</p>
-          <h1>Energía de respaldo <span>exacta</span> para tu casa.</h1>
-          <p class="lede">Selecciona los equipos que quieres mantener encendidos y te decimos qué planta te conviene y cuántas horas reales te rinde.</p>
+          <p class="pill"><span aria-hidden="true">⚡</span> Respaldo inteligente · Venezuela</p>
+          <h1>Tu casa nunca se apaga.</h1>
+          <p class="lede">Estaciones portátiles silenciosas, sin gasolina y listas para 110–120 V. Calcula en segundos qué equipo necesitas.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#productos">Ver los 5 modelos</a>
+            <a class="btn btn-ghost" data-wa>Cotizar por WhatsApp</a>
+          </div>
+          <ul class="hero-metrics">
+            <li>
+              <strong>10 ms</strong>
+              <span>Cambio automático UPS</span>
+            </li>
+            <li>
+              <strong>0 dB</strong>
+              <span>Silenciosa, uso interior</span>
+            </li>
+            <li>
+              <strong>120 V</strong>
+              <span>Directo sin adaptadores</span>
+            </li>
+          </ul>
         </div>
 
         <div class="calc-shell" id="calculadora">
           <div class="calc-head">
             <div>
-              <p class="eyebrow">Calculadora</p>
+              <p class="eyebrow">Centro de control</p>
               <h2>¿Qué estación necesitas?</h2>
             </div>
             <p>Resultado en vivo</p>
           </div>
-          <div class="calc">
-            <div class="panel">
-              <h3>Equipos que quieres mantener encendidos</h3>
-              <span class="field-label">Atajos</span>
+
+          <div class="calc-toolbar">
+            <div>
+              <span class="field-label">Atajos rápidos</span>
               <div class="presets" id="presets"></div>
-              <span class="field-label">Tus equipos</span>
-              <div class="devices" id="devices"></div>
-              <span class="field-label" id="hours-label">Horas que necesitas cubrir</span>
+            </div>
+            <div>
+              <span class="field-label" id="hours-label">Horas</span>
               <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
             </div>
-            <aside class="panel result" id="result" aria-live="polite">
-              <p class="eyebrow">Tu resultado</p>
-              <p class="result-kicker">Consumo total estimado</p>
-              <p class="result-watts"><strong id="total-w">0</strong> <span>W</span></p>
-              <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
-              <p class="picked" id="picked-list"></p>
-              <div class="rec-card">
-                <p class="kicker">Recomendación</p>
+          </div>
+
+          <div class="calc-devices">
+            <span class="field-label">Equipos que quieres mantener encendidos</span>
+            <div class="devices" id="devices"></div>
+          </div>
+
+          <aside class="result" id="result" aria-live="polite">
+            <div class="result-main">
+              <div>
+                <p class="result-kicker">Consumo total</p>
+                <p class="result-watts"><strong id="total-w">0</strong> <span>W</span></p>
+              </div>
+              <div class="result-rec">
+                <p class="result-kicker">Modelo recomendado</p>
                 <h3 id="rec-name">Elige tus equipos</h3>
                 <p class="rec-hours" id="rec-hours">—</p>
                 <p class="rec-meta" id="rec-meta">La recomendación aparece al marcar al menos un equipo.</p>
               </div>
-              <p class="verdict" id="verdict"></p>
+            </div>
+            <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
+            <p class="picked" id="picked-list"></p>
+            <p class="verdict" id="verdict"></p>
+            <p class="note" id="fridge-note" hidden></p>
+            <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
+              Cotizar este equipo por WhatsApp
+            </a>
+            <details class="picks-more">
+              <summary>Ver horas de los 5 modelos</summary>
               <div class="picks" id="picks"></div>
-              <p class="note" id="fridge-note" hidden></p>
-              <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
-              <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-                Cotizar esta recomendación por WhatsApp
-              </a>
-            </aside>
-          </div>
+            </details>
+            <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
+          </aside>
         </div>
       </div>
     </section>

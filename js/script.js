@@ -295,7 +295,7 @@ function renderCalculator() {
   HOURS.forEach((hour) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = `${hour} h`;
+    button.textContent = `${hour}h`;
     button.setAttribute("aria-pressed", hour === DEFAULT_HOURS ? "true" : "false");
     button.dataset.hours = String(hour);
     hours.append(button);
@@ -393,9 +393,18 @@ function updateCalculator() {
 
   const bar = document.querySelector("#load-bar");
   if (bar) {
-    const pct = maxOut > 0 ? Math.min(100, (totalW / maxOut) * 100) : 0;
+    let pct = 0;
+    let level = "ok";
+    if (totalW > 0 && recommended) {
+      const best = ranked.find((item) => item.product.id === recommended.id);
+      pct = Math.min(100, (best.hours / selectedHours) * 100);
+      level = best.fitsTime ? "ok" : "mid";
+    } else if (totalW > maxOut) {
+      pct = 100;
+      level = "over";
+    }
     bar.style.width = `${pct}%`;
-    bar.dataset.level = totalW > maxOut ? "over" : totalW > minOut ? "mid" : "ok";
+    bar.dataset.level = level;
   }
 
   const picked = document.querySelector("#picked-list");

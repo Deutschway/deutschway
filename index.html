@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Deutschway: estaciones de energía de respaldo en Venezuela. Calcula tu consumo, elige el modelo exacto y cotiza por WhatsApp.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#090D16">
   <meta property="og:title" content="Deutschway — Energía de respaldo exacta para tu casa">
   <meta property="og:description" content="Calcula qué estación necesitas, cuántas horas reales te rinde y cotiza por WhatsApp. Envíos a toda Venezuela.">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
     <div class="wrap nav">
       <a class="logo" href="#inicio" aria-label="Deutschway, inicio">
         <svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#0F172A"/>
+          <rect width="32" height="32" rx="8" fill="#1E293B"/>
           <circle cx="16" cy="12.5" r="4.2" fill="#F59E0B"/>
           <path d="M16 6.2v2M16 17.8v2M9.2 13H7.2M24.8 13h-2M11.4 8.4l1.4 1.4M19.2 16.2l1.4 1.4M20.6 8.4 19.2 9.8M12.8 16.2 11.4 17.6" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
           <rect x="8" y="21.5" width="16" height="5.5" rx="2" fill="#F8FAFC"/>
@@ -54,40 +54,37 @@
 
   <main id="contenido">
     <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="pill"><span aria-hidden="true">⚡</span> Respaldo inteligente · Venezuela</p>
-          <h1>Tu casa nunca se apaga.</h1>
-          <p class="lede">Estaciones portátiles silenciosas, sin gasolina y listas para 110–120 V. Calcula en segundos qué equipo necesitas.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#productos">Ver los 5 modelos</a>
-            <a class="btn btn-ghost" data-wa>Cotizar por WhatsApp</a>
-          </div>
-          <ul class="hero-metrics">
-            <li>
-              <strong>10 ms</strong>
-              <span>Cambio automático UPS</span>
-            </li>
-            <li>
-              <strong>0 dB</strong>
-              <span>Silenciosa, uso interior</span>
-            </li>
-            <li>
-              <strong>120 V</strong>
-              <span>Directo sin adaptadores</span>
-            </li>
-          </ul>
+      <div class="wrap hero-inner">
+        <p class="pill">Energía portátil · Venezuela</p>
+        <h1>Tu casa nunca se apaga.</h1>
+        <p class="lede">Estaciones EcoFlow silenciosas, sin gasolina y listas para 110–120 V. Calcula en segundos qué equipo necesitas.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculadora">Calcular mi equipo</a>
+          <a class="btn btn-ghost" href="#productos">Ver los 5 modelos</a>
         </div>
+        <figure class="hero-visual">
+          <img src="assets/img/hero.png" alt="Estación EcoFlow de respaldo para el hogar" width="900" height="394">
+          <figcaption class="hero-visual-stage">
+            <p>Estaciones EcoFlow</p>
+            <ul>
+              <li>10 ms UPS</li>
+              <li>0 dB Silenciosa</li>
+              <li>120 V / 60 Hz</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div class="calc-shell" id="calculadora">
-          <div class="calc-head">
-            <div>
-              <p class="eyebrow">Centro de control</p>
-              <h2>¿Qué estación necesitas?</h2>
-            </div>
-            <p>Resultado en vivo</p>
-          </div>
+    <section class="section calc-section" id="calculadora">
+      <div class="wrap wrap-calc">
+        <header class="section-head calc-intro">
+          <p class="eyebrow">Calculadora</p>
+          <h2>¿Qué estación necesitas?</h2>
+          <p class="lede">Marca los equipos y las horas. El resultado se actualiza al instante.</p>
+        </header>
 
+        <div class="calc-shell">
           <div class="calc-toolbar">
             <div>
               <span class="field-label">Atajos rápidos</span>

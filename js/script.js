@@ -588,6 +588,24 @@ function initNav() {
   });
 }
 
+function initHeroVisual() {
+  const figure = document.querySelector(".hero-visual");
+  const image = figure?.querySelector("img");
+  if (!figure || !image) return;
+
+  const showFallback = () => {
+    figure.classList.add("is-empty");
+    image.remove();
+  };
+
+  if (image.complete && image.naturalWidth === 0) {
+    showFallback();
+    return;
+  }
+
+  image.addEventListener("error", showFallback);
+}
+
 function initReveal() {
   const nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;
@@ -614,4 +632,5 @@ renderCompareTable();
 renderCalculator();
 initFaq();
 initNav();
+initHeroVisual();
 initReveal();

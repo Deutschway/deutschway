@@ -1,91 +1,8 @@
-/* =========================================================
-   EDITA AQUÍ — Deutschway
-   1. WHATSAPP_NUMBER: código de país + número, sin + ni espacios.
-      Ejemplo Venezuela: 584121234567
-   2. PRODUCTS: precios (priceUsd), capacidad (capacityWh),
-      potencia continua (outputW), pico (surgeW) y fotos (image).
-   3. APPLIANCES: watts de cada equipo de la calculadora.
-   La fórmula de horas es: (capacidadWh * 0.85) / consumoW
-   ========================================================= */
-
-const WHATSAPP_NUMBER = "58XXXXXXXXXX";
-
-const DEFAULT_MESSAGE =
-  "Hola Deutschway, se fue la luz y quiero cotizar una estación de energía portátil. ¿Me ayudan a elegir?";
-
-/** 0.85 = margen para no vaciar la batería y cubrir la pérdida del inversor. */
-const EFFICIENCY = 0.85;
-
-const HOURS = [4, 6, 8, 10];
-const DEFAULT_HOURS = 8;
-
-const PRODUCTS = [
-  {
-    id: "ff-300",
-    name: "Flashfish 300W",
-    tag: "Compacto",
-    tone: "neutral", // "neutral" o "accent"
-    capacityWh: 230, // Wh de la batería. Confirma la ficha de tu lote.
-    outputW: 300, // potencia continua
-    surgeW: 600, // pico corto, no es potencia continua
-    priceUsd: 249, // precio de referencia en USD
-    image: "assets/flashfish-300.svg", // cámbialo por "fotos/300.jpg" cuando la tengas
-    imageAlt: "Estación de energía portátil Flashfish 300W",
-    details: "110–120 V · 60 Hz · Onda pura",
-    uses: ["Router y luces", "Laptop y celular", "Ventilador", "CPAP"],
-  },
-  {
-    id: "ff-600",
-    name: "Flashfish 600W",
-    tag: "Más potencia",
-    tone: "accent",
-    capacityWh: 540,
-    outputW: 600,
-    surgeW: 1200,
-    priceUsd: 429,
-    image: "assets/flashfish-600.svg",
-    imageAlt: "Estación de energía portátil Flashfish 600W",
-    details: "110–120 V · 60 Hz · Onda pura",
-    uses: ["Nevera pequeña", "Varios equipos a la vez", "Trabajo desde casa", "Apagones más largos"],
-  },
-  // Copia este bloque para sumar otro modelo:
-  // {
-  //   id: "ff-1000",
-  //   name: "Flashfish 1000W",
-  //   tag: "Uso intenso",
-  //   tone: "accent",
-  //   capacityWh: 1000,
-  //   outputW: 1000,
-  //   surgeW: 2000,
-  //   priceUsd: 799,
-  //   image: "assets/flashfish-600.svg",
-  //   imageAlt: "Estación de energía portátil Flashfish 1000W",
-  //   details: "110–120 V · 60 Hz · Onda pura",
-  //   uses: ["Varias habitaciones", "Herramientas chicas", "Apagones largos"],
-  // },
-];
-
-const APPLIANCES = [
-  { id: "router", name: "Router + módem", watts: 15 },
-  { id: "luces", name: "3 Bombillos LED", watts: 27 },
-  { id: "ventilador", name: "Ventilador", watts: 60 },
-  { id: "tv", name: "TV 50\"", watts: 90 },
-  { id: "laptop", name: "Laptop", watts: 50 },
-  { id: "pc", name: "PC de escritorio", watts: 150 },
-  { id: "nevera", name: "Nevera", watts: 80, hint: "promedio" },
-  { id: "cpap", name: "CPAP", watts: 40 },
-];
-
-const PRESETS = [
-  { id: "basico", label: "Casa básica", devices: ["router", "luces", "ventilador"] },
-  { id: "trabajo", label: "Trabajo", devices: ["router", "luces", "laptop"] },
-  { id: "nevera", label: "Nevera prendida", devices: ["router", "luces", "nevera"] },
-];
-
-const FRIDGE_NOTE =
-  "La nevera la contamos a 80 W de consumo promedio. El compresor pide un pico al arrancar: si es grande, el equipo de más potencia es la opción más segura. Si tienes la etiqueta, mándanos una foto.";
+/* Deutschway — lógica de la página.
+   WhatsApp, productos y consumos viven en js/config.js. */
 
 let selectedHours = DEFAULT_HOURS;
+let fridgeWatts = 80;
 
 function waUrl(message) {
   const text = message || DEFAULT_MESSAGE;
@@ -100,7 +17,10 @@ function formatPhone(raw) {
   return value.startsWith("+") ? value : `+${value}`;
 }
 
-function formatUsd(amount) {
+function formatPrice(product) {
+  if (product.priceUsd == null || product.priceUsd === "") return "Consultar";
+  const amount = Number(product.priceUsd);
+  if (!Number.isFinite(amount)) return "Consultar";
   const digits = Number.isInteger(amount) ? 0 : 2;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -114,13 +34,22 @@ function formatHours(hours) {
   if (!Number.isFinite(hours)) return "—";
   if (hours >= 99) return "99+ h";
   const rounded = Math.round(hours * 10) / 10;
-  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace(".", ",");
   return `${text} h`;
+}
+
+function formatWh(value) {
+  return `${new Intl.NumberFormat("es-VE").format(value)} Wh`;
 }
 
 function runtimeHours(product, watts) {
   if (watts <= 0) return Infinity;
   return (product.capacityWh * EFFICIENCY) / watts;
+}
+
+function applianceWatts(item) {
+  if (item.id === "nevera") return fridgeWatts;
+  return item.watts;
 }
 
 function waIcon() {
@@ -168,8 +97,8 @@ function renderProducts() {
     const image = document.createElement("img");
     image.src = product.image;
     image.alt = product.imageAlt || product.name;
-    image.width = 800;
-    image.height = 560;
+    image.width = 640;
+    image.height = 400;
 
     media.append(tag, image);
 
@@ -182,9 +111,9 @@ function renderProducts() {
     const stats = document.createElement("dl");
     stats.className = "stats";
     [
-      ["Capacidad", `${product.capacityWh} Wh`],
-      ["Continuo", `${product.outputW} W`],
-      ["Pico", `${product.surgeW} W`],
+      ["Batería", formatWh(product.capacityWh)],
+      ["Salida", `${product.outputW} W`],
+      ["Panel ideal", product.solarIdeal],
     ].forEach(([label, value]) => {
       const item = document.createElement("div");
       const dt = document.createElement("dt");
@@ -195,16 +124,28 @@ function renderProducts() {
       stats.append(item);
     });
 
-    const details = document.createElement("p");
-    details.className = "product-details";
-    details.textContent = product.details;
+    const purpose = document.createElement("p");
+    purpose.className = "product-purpose";
+    purpose.textContent = product.purpose;
 
-    const uses = document.createElement("ul");
-    uses.className = "uses";
-    product.uses.forEach((use) => {
+    const solar = document.createElement("p");
+    solar.className = "product-details";
+    solar.textContent = `Panel máx. ${product.solarMax} · Carga solar aprox. ${product.solarCharge}`;
+
+    const runtime = document.createElement("ul");
+    runtime.className = "runtime";
+    [
+      ["Internet y luces (40 W)", product.runtimeRef.light],
+      ["+ Ventilador (90 W)", product.runtimeRef.fan],
+      ["Nevera (150 W)", product.runtimeRef.fridge],
+    ].forEach(([label, value]) => {
       const li = document.createElement("li");
-      li.textContent = use;
-      uses.append(li);
+      const name = document.createElement("span");
+      const hours = document.createElement("strong");
+      name.textContent = label;
+      hours.textContent = value;
+      li.append(name, hours);
+      runtime.append(li);
     });
 
     const foot = document.createElement("div");
@@ -212,11 +153,11 @@ function renderProducts() {
 
     const price = document.createElement("p");
     price.className = "price";
-    price.innerHTML = `${formatUsd(product.priceUsd)} <small>USD</small>`;
+    price.textContent = formatPrice(product);
 
     const note = document.createElement("p");
     note.className = "price-note";
-    note.textContent = "Precio de referencia, sin envío.";
+    note.textContent = product.priceUsd == null ? "Precio a confirmar por WhatsApp." : "Precio de referencia, sin envío.";
 
     const link = document.createElement("a");
     link.className = "btn btn-wa";
@@ -228,16 +169,66 @@ function renderProducts() {
     link.append(waIcon(), document.createTextNode("Cotizar por WhatsApp"));
 
     foot.append(price, note, link);
-    body.append(title, stats, details, uses, foot);
+    body.append(title, stats, purpose, solar, runtime, foot);
     card.append(media, body);
     grid.append(card);
   });
 }
 
+function renderCompareTable() {
+  const table = document.querySelector("#compare-table");
+  if (!table) return;
+  table.replaceChildren();
+
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  const first = document.createElement("th");
+  first.scope = "col";
+  first.textContent = "Dato";
+  headRow.append(first);
+  PRODUCTS.forEach((product) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = product.name;
+    headRow.append(th);
+  });
+  head.append(headRow);
+
+  const body = document.createElement("tbody");
+  const rows = [
+    ["Batería", (product) => formatWh(product.capacityWh)],
+    ["Salida continua", (product) => `${product.outputW} W`],
+    ["Internet y luces (40 W)", (product) => product.runtimeRef.light],
+    ["+ Ventilador (90 W)", (product) => product.runtimeRef.fan],
+    ["Nevera (150 W)", (product) => product.runtimeRef.fridge],
+    ["Panel ideal", (product) => product.solarIdeal],
+    ["Panel máximo", (product) => product.solarMax],
+    ["Carga solar aprox.", (product) => product.solarCharge],
+    ["Precio", (product) => formatPrice(product)],
+  ];
+
+  rows.forEach(([label, getter]) => {
+    const row = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    row.append(th);
+    PRODUCTS.forEach((product) => {
+      const td = document.createElement("td");
+      td.textContent = getter(product);
+      row.append(td);
+    });
+    body.append(row);
+  });
+
+  table.append(head, body);
+}
+
 function selectedAppliances() {
-  return [...document.querySelectorAll("#devices input:checked")].map((input) =>
-    APPLIANCES.find((item) => item.id === input.value)
-  ).filter(Boolean);
+  return [...document.querySelectorAll("#devices input:checked")]
+    .map((input) => APPLIANCES.find((item) => item.id === input.value))
+    .filter(Boolean)
+    .map((item) => ({ ...item, watts: applianceWatts(item) }));
 }
 
 function renderCalculator() {
@@ -256,6 +247,9 @@ function renderCalculator() {
   });
 
   APPLIANCES.forEach((item) => {
+    const wrap = document.createElement("div");
+    wrap.className = "device-wrap";
+
     const label = document.createElement("label");
     label.className = "device";
 
@@ -269,14 +263,33 @@ function renderCalculator() {
 
     const name = document.createElement("span");
     name.className = "device-name";
-    name.textContent = item.hint ? `${item.name} (${item.hint})` : item.name;
+    name.textContent = item.name;
 
     const watts = document.createElement("span");
     watts.className = "device-w";
-    watts.textContent = `${item.watts} W`;
+    watts.dataset.wattsFor = item.id;
+    watts.textContent = item.wattsOptions ? `${item.wattsOptions.join(" / ")} W` : `${item.watts} W`;
 
     label.append(input, box, name, watts);
-    devices.append(label);
+    wrap.append(label);
+
+    if (item.wattsOptions) {
+      const options = document.createElement("div");
+      options.className = "watt-options";
+      options.hidden = true;
+      options.dataset.wattOptions = item.id;
+      item.wattsOptions.forEach((value) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.fridgeWatts = String(value);
+        button.textContent = `${value} W`;
+        button.setAttribute("aria-pressed", value === fridgeWatts ? "true" : "false");
+        options.append(button);
+      });
+      wrap.append(options);
+    }
+
+    devices.append(wrap);
   });
 
   HOURS.forEach((hour) => {
@@ -301,6 +314,18 @@ function renderCalculator() {
 
   devices.addEventListener("change", updateCalculator);
 
+  devices.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-fridge-watts]");
+    if (!button) return;
+    fridgeWatts = Number(button.dataset.fridgeWatts);
+    devices.querySelectorAll("[data-fridge-watts]").forEach((item) => {
+      item.setAttribute("aria-pressed", item === button ? "true" : "false");
+    });
+    const nevera = devices.querySelector('input[value="nevera"]');
+    if (nevera) nevera.checked = true;
+    updateCalculator();
+  });
+
   hours.addEventListener("click", (event) => {
     const button = event.target.closest("[data-hours]");
     if (!button) return;
@@ -314,16 +339,32 @@ function renderCalculator() {
   updateCalculator();
 }
 
+function productFitsLoad(product, chosen, totalW) {
+  if (totalW <= 0 || totalW > product.outputW) return false;
+  const fridge = chosen.find((item) => item.id === "nevera");
+  if (fridge && fridge.watts >= 150 && !product.fridge150Ok) return false;
+  return true;
+}
+
 function updateCalculator() {
   const chosen = selectedAppliances();
   const totalW = chosen.reduce((sum, item) => sum + item.watts, 0);
   const maxOut = Math.max(...PRODUCTS.map((product) => product.outputW));
   const minOut = Math.min(...PRODUCTS.map((product) => product.outputW));
+  const fridgeOn = chosen.some((item) => item.id === "nevera");
+
+  const fridgeOptions = document.querySelector("[data-watt-options='nevera']");
+  if (fridgeOptions) fridgeOptions.hidden = !fridgeOn;
+
+  const fridgeWattsLabel = document.querySelector("[data-watts-for='nevera']");
+  if (fridgeWattsLabel) {
+    fridgeWattsLabel.textContent = fridgeOn ? `${fridgeWatts} W` : "80 / 150 W";
+  }
 
   const ranked = PRODUCTS.map((product) => {
     const hours = runtimeHours(product, totalW);
-    const fitsPower = totalW > 0 && totalW <= product.outputW;
-    const fitsTime = fitsPower && hours + 0.001 >= selectedHours;
+    const fitsPower = productFitsLoad(product, chosen, totalW);
+    const fitsTime = fitsPower && Math.round(hours * 10) / 10 >= selectedHours;
     return { product, hours, fitsPower, fitsTime };
   });
 
@@ -360,8 +401,28 @@ function updateCalculator() {
   const picked = document.querySelector("#picked-list");
   if (picked) {
     picked.textContent = chosen.length
-      ? `Vas a alimentar: ${chosen.map((item) => item.name).join(", ")}.`
-      : "Todavía no marcas ningún equipo.";
+      ? `Vas a alimentar: ${chosen.map((item) => `${item.name} (${item.watts} W)`).join(", ")}.`
+      : "Marca los equipos que quieres mantener encendidos.";
+  }
+
+  const recName = document.querySelector("#rec-name");
+  const recHours = document.querySelector("#rec-hours");
+  const recMeta = document.querySelector("#rec-meta");
+  if (recName && recHours && recMeta) {
+    if (reason === "empty") {
+      recName.textContent = "Elige tus equipos";
+      recHours.textContent = "—";
+      recMeta.textContent = "La recomendación aparece al marcar al menos un equipo.";
+    } else if (recommended) {
+      const best = ranked.find((item) => item.product.id === recommended.id);
+      recName.textContent = recommended.name;
+      recHours.textContent = formatHours(best.hours);
+      recMeta.textContent = `${formatWh(recommended.capacityWh)} · ${recommended.outputW} W · ${formatPrice(recommended)}`;
+    } else {
+      recName.textContent = "Ningún modelo cubre esta carga";
+      recHours.textContent = "—";
+      recMeta.textContent = `El consumo de ${totalW} W supera lo que estos equipos pueden sostener.`;
+    }
   }
 
   const picks = document.querySelector("#picks");
@@ -384,20 +445,23 @@ function updateCalculator() {
 
       const meta = document.createElement("p");
       meta.className = "pick-meta";
-      meta.textContent = `${item.product.capacityWh} Wh · hasta ${item.product.outputW} W · ${formatUsd(item.product.priceUsd)}`;
+      meta.textContent = `${formatWh(item.product.capacityWh)} · ${item.product.outputW} W`;
 
       const hours = document.createElement("p");
       hours.className = "pick-hours";
       hours.textContent = item.fitsPower || totalW === 0 ? formatHours(item.hours) : "No entra";
 
-      const note = document.createElement("p");
-      note.className = "pick-note";
-      if (totalW === 0) note.textContent = "Marca tus equipos para ver las horas.";
-      else if (!item.fitsPower) note.textContent = `Pide ${totalW} W y este da ${item.product.outputW} W continuos.`;
-      else if (item.fitsTime) note.textContent = `Te cubre las ${selectedHours} h.`;
-      else note.textContent = `Se queda corto para ${selectedHours} h.`;
+      if (totalW > 0 && !item.fitsPower) {
+        const fridge = chosen.find((entry) => entry.id === "nevera");
+        meta.textContent =
+          fridge && fridge.watts >= 150 && !item.product.fridge150Ok
+            ? "No recomendada para nevera de 150 W"
+            : `No cubre ${totalW} W`;
+      } else if (totalW > 0 && !item.fitsTime) {
+        meta.textContent = `Corto para ${selectedHours} h`;
+      }
 
-      card.append(name, hours, meta, note);
+      card.append(name, hours, meta);
       picks.append(card);
     });
   }
@@ -406,30 +470,29 @@ function updateCalculator() {
   if (verdict) {
     verdict.className = "verdict";
     if (reason === "empty") {
-      verdict.textContent = "Marca lo que quieres mantener prendido y te decimos qué equipo te alcanza.";
+      verdict.textContent = "Marca lo que quieres mantener encendido y te decimos qué estación te conviene.";
     } else if (reason === "full") {
       verdict.classList.add("is-ok");
       const smallerMissed = ranked.some(
         (item) => item.product.capacityWh < recommended.capacityWh && !item.fitsTime
       );
       verdict.textContent = smallerMissed
-        ? `Para ${selectedHours} h te recomendamos el ${recommended.name}. El más pequeño no llega con este consumo.`
-        : `Para ${selectedHours} h te basta el ${recommended.name}. Es el más pequeño que te cubre.`;
+        ? `Para ${selectedHours} h te recomendamos el ${recommended.name}. Un modelo más pequeño no llega con este consumo.`
+        : `Para ${selectedHours} h te basta el ${recommended.name}. Es el más compacto que cubre tu carga.`;
     } else if (reason === "short") {
       verdict.classList.add("is-warn");
       const best = ranked.find((item) => item.product.id === recommended.id);
       verdict.textContent = `Ningún equipo cubre las ${selectedHours} h con este consumo. El que más rinde es el ${recommended.name}: cerca de ${formatHours(best.hours)}.`;
     } else {
       verdict.classList.add("is-bad");
-      verdict.textContent = `Este consumo (${totalW} W) supera la potencia continua de los equipos del catálogo. Quita un aparato grande o escríbenos y vemos un modelo mayor.`;
+      verdict.textContent = `Este consumo (${totalW} W) no entra en el catálogo actual. Quita un aparato grande o escríbenos y lo revisamos.`;
     }
   }
 
   const fridge = document.querySelector("#fridge-note");
   if (fridge) {
-    const show = chosen.some((item) => item.id === "nevera");
-    fridge.hidden = !show;
-    fridge.textContent = show ? FRIDGE_NOTE : "";
+    fridge.hidden = !fridgeOn;
+    fridge.textContent = fridgeOn ? FRIDGE_NOTE : "";
   }
 
   document.querySelectorAll("#presets .chip").forEach((button) => {
@@ -446,11 +509,11 @@ function updateCalculator() {
     `Consumo estimado: ${totalW} W`,
     "",
     chosen.length ? "Equipos:" : "Todavía no marqué equipos.",
-    ...chosen.map((item) => `- ${item.name} (${item.watts} W${item.hint ? ", " + item.hint : ""})`),
+    ...chosen.map((item) => `- ${item.name} (${item.watts} W)`),
     "",
     ...ranked.map((item) => {
       if (!item.fitsPower && totalW > 0) {
-        return `${item.product.name} (${item.product.capacityWh} Wh): no entra, supera los ${item.product.outputW} W`;
+        return `${item.product.name} (${item.product.capacityWh} Wh): no entra`;
       }
       return `${item.product.name} (${item.product.capacityWh} Wh): ${formatHours(item.hours)}`;
     }),
@@ -538,6 +601,7 @@ function initReveal() {
 
 bindWhatsappLinks();
 renderProducts();
+renderCompareTable();
 renderCalculator();
 initFaq();
 initNav();

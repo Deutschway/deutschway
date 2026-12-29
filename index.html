@@ -3,42 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deutschway vende estaciones de energía portátiles en Venezuela. Calcula cuántas horas te dura la luz y cotiza el Flashfish 300W o 600W por WhatsApp.">
-  <meta name="theme-color" content="#F8FAFC">
-  <meta property="og:title" content="Deutschway — Se fue la luz, tú sigues prendido">
-  <meta property="og:description" content="Estaciones de energía portátiles en Venezuela. Sin ruido, sin gasolina, con garantía y envío.">
+  <meta name="description" content="Deutschway: estaciones de energía de respaldo en Venezuela. Calcula tu consumo, elige el modelo exacto y cotiza por WhatsApp.">
+  <meta name="theme-color" content="#0F172A">
+  <meta property="og:title" content="Deutschway — Energía de respaldo exacta para tu casa">
+  <meta property="og:description" content="Calcula qué estación necesitas, cuántas horas reales te rinde y cotiza por WhatsApp. Envíos a toda Venezuela.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
-  <title>Deutschway — Se fue la luz, tú sigues prendido</title>
+  <title>Deutschway — Energía de respaldo exacta para tu casa</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- Número de WhatsApp, precios y fotos: script.js, bloque "EDITA AQUÍ". -->
+  <!-- WhatsApp, precios y consumos: js/config.js -->
   <header class="nav-wrap">
     <div class="wrap nav">
       <a class="logo" href="#inicio" aria-label="Deutschway, inicio">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#0F172A"/>
-          <circle cx="16" cy="13" r="4.2" fill="#25D366"/>
+          <circle cx="16" cy="12.5" r="4.2" fill="#F59E0B"/>
           <path d="M16 6.2v2M16 17.8v2M9.2 13H7.2M24.8 13h-2M11.4 8.4l1.4 1.4M19.2 16.2l1.4 1.4M20.6 8.4 19.2 9.8M12.8 16.2 11.4 17.6" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
           <rect x="8" y="21.5" width="16" height="5.5" rx="2" fill="#F8FAFC"/>
-          <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#0F766E"/>
+          <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#10B981"/>
         </svg>
         Deutschway
       </a>
       <div class="nav-right">
         <nav class="menu" id="menu" aria-label="Principal">
-          <a href="#productos">Productos</a>
-          <a href="#calculadora">¿Cuál me sirve?</a>
-          <a href="#comparativa">Comparativa</a>
-          <a href="#garantia">Garantía y pagos</a>
+          <a href="#calculadora">Calculadora</a>
+          <a href="#productos">Catálogo</a>
+          <a href="#comparar">Comparar</a>
+          <a href="#pagos">Pagos y envíos</a>
           <a href="#preguntas">Preguntas</a>
         </nav>
         <a class="btn btn-wa nav-wa" data-wa aria-label="WhatsApp">
@@ -56,139 +56,101 @@
     <section class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="pill"><i aria-hidden="true"></i> Estaciones de energía portátiles · Venezuela</p>
-          <h1>Se fue la luz, tú sigues <span>prendido.</span></h1>
-          <p class="lede">Tu nevera, el wifi y tus luces siguen funcionando. Sin ruido, sin gasolina y dentro de tu casa. Envíos a toda Venezuela con garantía.</p>
-          <div class="hero-actions">
-            <a class="btn btn-wa" data-wa>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-              Cotizar por WhatsApp
-            </a>
-            <a class="btn btn-ghost" href="#calculadora">Ver cuál me sirve</a>
-          </div>
-          <ul class="trust">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-              Entrega rápida
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
-              Envíos a todo el país
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.8 7.2 7 8.5 4.2-1.3 7-4.3 7-8.5V6z"/></svg>
-              Garantía local
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
-              Zelle / USDT / Efectivo USD
-            </li>
-          </ul>
+          <p class="pill"><i aria-hidden="true"></i> Respaldo energético · Venezuela</p>
+          <h1>Energía de respaldo <span>exacta</span> para tu casa.</h1>
+          <p class="lede">Selecciona los equipos que quieres mantener encendidos y te decimos qué planta te conviene y cuántas horas reales te rinde.</p>
         </div>
 
-        <aside class="status-card" aria-label="Apagón afuera y casa encendida">
-          <div class="scene">
-            <div class="scene-side scene-off">
-              <div>
-                <p class="scene-kicker">Afuera</p>
-                <strong>Apagón</strong>
-              </div>
-              <ul class="scene-list">
-                <li><span class="dot"></span> Calle a oscuras</li>
-                <li><span class="dot"></span> Sin corriente</li>
-              </ul>
+        <div class="calc-shell" id="calculadora">
+          <div class="calc-head">
+            <div>
+              <p class="eyebrow">Calculadora</p>
+              <h2>¿Qué estación necesitas?</h2>
             </div>
-            <div class="scene-side scene-on">
-              <div>
-                <p class="scene-kicker">En casa</p>
-                <strong>Prendido</strong>
-              </div>
-              <ul class="scene-list">
-                <li><span class="dot"></span> Wifi</li>
-                <li><span class="dot"></span> Luces</li>
-                <li><span class="dot"></span> Laptop</li>
-              </ul>
-            </div>
+            <p>Resultado en vivo</p>
           </div>
-          <p class="status-line">Apagón afuera · En casa: Wifi, luces y laptop 100% activos</p>
-          <ul class="spec-list">
-            <li><span>Salida</span><strong>110–120 V · 60 Hz</strong></li>
-            <li><span>En la sala</span><strong>Sin ruido ni humo</strong></li>
-            <li><span>Recarga</span><strong>Corriente o panel solar</strong></li>
-          </ul>
-        </aside>
+          <div class="calc">
+            <div class="panel">
+              <h3>Equipos que quieres mantener encendidos</h3>
+              <span class="field-label">Atajos</span>
+              <div class="presets" id="presets"></div>
+              <span class="field-label">Tus equipos</span>
+              <div class="devices" id="devices"></div>
+              <span class="field-label" id="hours-label">Horas que necesitas cubrir</span>
+              <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
+            </div>
+            <aside class="panel result" id="result" aria-live="polite">
+              <p class="eyebrow">Tu resultado</p>
+              <p class="result-kicker">Consumo total estimado</p>
+              <p class="result-watts"><strong id="total-w">0</strong> <span>W</span></p>
+              <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
+              <p class="picked" id="picked-list"></p>
+              <div class="rec-card">
+                <p class="kicker">Recomendación</p>
+                <h3 id="rec-name">Elige tus equipos</h3>
+                <p class="rec-hours" id="rec-hours">—</p>
+                <p class="rec-meta" id="rec-meta">La recomendación aparece al marcar al menos un equipo.</p>
+              </div>
+              <p class="verdict" id="verdict"></p>
+              <div class="picks" id="picks"></div>
+              <p class="note" id="fridge-note" hidden></p>
+              <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
+              <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
+                Cotizar esta recomendación por WhatsApp
+              </a>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="productos">
+    <section class="section section-alt" id="productos">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Productos</p>
-          <h2>Un tamaño para cada necesidad</h2>
-          <p class="lede">El compacto alcanza para wifi, luces y trabajo. El de más potencia aguanta la nevera y varios equipos a la vez. Las horas exactas las ves en la calculadora.</p>
+          <p class="eyebrow">Catálogo</p>
+          <h2>Cinco estaciones, una para cada carga</h2>
+          <p class="lede">Cada ficha muestra batería, salida, panel solar y horas de referencia. Eliges con números, no con promesas.</p>
         </header>
         <div class="catalog reveal" id="catalog"></div>
-        <p class="catalog-note">El precio de la página es de referencia. Al cotizar te confirmamos el total con envío, según tu ciudad.</p>
+        <p class="catalog-note">Los precios se confirman al cotizar, junto con el envío a tu ciudad.</p>
       </div>
     </section>
 
-    <section class="section" id="calculadora">
+    <section class="section" id="comparar">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">¿Cuál me sirve?</p>
-          <h2>Arma tu apagón y mira las horas</h2>
-          <p class="lede">Marca lo que quieres mantener prendido. Te mostramos el consumo y cuánto rinde cada estación, sin letra pequeña.</p>
+          <p class="eyebrow">Comparativa técnica</p>
+          <h2>Horas de autonomía y paneles, lado a lado</h2>
+          <p class="lede">Referencias de catálogo a 40 W, 90 W y 150 W, más el panel solar recomendado para cada modelo.</p>
         </header>
-        <div class="calc">
-          <div class="panel reveal">
-            <h3>¿Qué quieres mantener prendido?</h3>
-            <span class="field-label">Ejemplos rápidos</span>
-            <div class="presets" id="presets"></div>
-            <span class="field-label">Tus equipos</span>
-            <div class="devices" id="devices"></div>
-            <span class="field-label" id="hours-label">Horas que necesitas cubrir</span>
-            <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
-          </div>
-          <aside class="panel result reveal" id="result" aria-live="polite">
-            <p class="eyebrow">Tu resultado</p>
-            <p class="result-kicker">Consumo total estimado</p>
-            <p class="result-watts"><strong id="total-w">0</strong> <span>W</span></p>
-            <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
-            <p class="picked" id="picked-list"></p>
-            <p class="verdict" id="verdict"></p>
-            <div class="picks" id="picks"></div>
-            <p class="note" id="fridge-note" hidden></p>
-            <p class="fine">Horas = (Wh × 0,85) ÷ watts. El 0,85 deja margen para no vaciar la batería y para la pérdida del inversor. Es un estimado: el consumo real cambia con el equipo y la temperatura.</p>
-            <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-              Enviar mi cálculo por WhatsApp
-            </a>
-          </aside>
+        <div class="table-wrap reveal">
+          <table class="compare-table" id="compare-table"></table>
         </div>
       </div>
     </section>
 
-    <section class="section" id="como-funciona">
+    <section class="section section-alt" id="como-funciona">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Cómo funciona</p>
-          <h2>De la cotización al envío, sin vueltas</h2>
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2>Tres pasos simples</h2>
         </header>
         <div class="steps">
           <article class="step reveal">
             <p class="step-num">1</p>
-            <h3>Escríbenos por WhatsApp</h3>
-            <p>Cuéntanos qué quieres mantener prendido, por cuántas horas y en qué ciudad estás.</p>
+            <h3>Calcula tu consumo</h3>
+            <p>Marca los equipos y las horas. La calculadora te muestra el modelo que cubre esa carga.</p>
           </article>
           <article class="step reveal">
             <p class="step-num">2</p>
-            <h3>Te recomendamos el equipo ideal</h3>
-            <p>Revisamos tu consumo y te decimos cuál estación te rinde, con el precio puesto en claro.</p>
+            <h3>Confirma disponibilidad por WhatsApp</h3>
+            <p>Te respondemos con el precio, el stock y el tiempo real de envío a tu ciudad.</p>
           </article>
           <article class="step reveal">
             <p class="step-num">3</p>
-            <h3>Te lo enviamos y respaldamos tu garantía</h3>
-            <p>Sale asegurado a toda Venezuela. Si algo no cuadra, hablas directo con nosotros.</p>
+            <h3>Envío asegurado y respaldo</h3>
+            <p>El equipo sale asegurado a toda Venezuela. Si algo no cuadra, hablas directo con nosotros.</p>
           </article>
         </div>
       </div>
@@ -197,91 +159,92 @@
     <section class="section" id="comparativa">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Comparativa</p>
-          <h2>Planta a gasolina vs. estación portátil</h2>
-          <p class="lede">La planta sigue sirviendo para una obra o una carga muy grande, afuera. Para la casa, la estación se queda en la sala.</p>
+          <p class="eyebrow">Comparativa rápida</p>
+          <h2>Estación silenciosa Deutschway vs. planta a gasolina</h2>
+          <p class="lede">La planta sigue sirviendo afuera, para una obra o una carga muy grande. Dentro de casa, la estación se queda en la sala.</p>
         </header>
         <div class="compare reveal">
           <div class="compare-row compare-head">
             <div></div>
             <div>Planta a gasolina</div>
-            <div class="col-us">Estación portátil</div>
+            <div class="col-us">Estación Deutschway</div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Se usa dentro de casa</p>
+            <p class="compare-label">Uso dentro de casa</p>
             <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>No. El humo y el monóxido no pueden quedarse en la sala.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación portátil"><span class="mark" aria-hidden="true">✓</span><span>Sí. La pones al lado de la nevera, sin humo.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Sí. La pones junto a la nevera, sin humo.</span></div>
           </div>
           <div class="compare-row">
             <p class="compare-label">Ruido</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Fuerte. Se escucha en toda la cuadra y no deja dormir.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación portátil"><span class="mark" aria-hidden="true">✓</span><span>Silenciosa. Puedes tenerla prendida mientras descansas.</span></div>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Fuerte. Se escucha en toda la cuadra.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Silenciosa. Puedes tenerla encendida mientras descansas.</span></div>
           </div>
           <div class="compare-row">
             <p class="compare-label">Combustible</p>
             <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Gasolina. Hay que buscarla, guardarla y a veces hacer cola.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación portátil"><span class="mark" aria-hidden="true">✓</span><span>Batería. Se recarga con la corriente de la casa o con sol.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Batería. Se recarga con la corriente de la casa o con sol.</span></div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Arranque en apagón</p>
+            <p class="compare-label">Arranque</p>
             <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Hay que salir, jalar el cordón y esperar que prenda.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación portátil"><span class="mark" aria-hidden="true">✓</span><span>La dejas conectada y responde enseguida, sin salir de la casa.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>La dejas lista y responde enseguida, sin salir de casa.</span></div>
           </div>
           <div class="compare-row">
             <p class="compare-label">Electrónica sensible</p>
             <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>La corriente irregular puede dañar el televisor, el router o la laptop.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación portátil"><span class="mark" aria-hidden="true">✓</span><span>Onda pura, más segura para tus equipos.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Onda pura, más segura para tus equipos.</span></div>
           </div>
           <div class="compare-row">
             <p class="compare-label">Mantenimiento</p>
             <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Aceite, bujía, filtro y gasolina que se pone mala si la guardas.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación portátil"><span class="mark" aria-hidden="true">✓</span><span>Casi ninguno. La cargas y la usas.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Casi ninguno. La cargas y la usas.</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="garantia">
+    <section class="section section-alt" id="pagos">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Compra tranquilo</p>
-          <h2>Garantía y pagos</h2>
-          <p class="lede">Compras directo con nosotros. El respaldo no se queda en un chat que después no contesta.</p>
+          <p class="eyebrow">Compra en Venezuela</p>
+          <h2>Pagos y envíos</h2>
+          <p class="lede">Confirmas el monto por WhatsApp y pagas con el método que ya usas. Enviamos a todo el país con garantía.</p>
         </header>
         <div class="duo">
           <article class="info-card reveal">
-            <h3>Garantía y envíos</h3>
-            <p class="lede">Garantía directa y envíos asegurados a toda Venezuela. En ciudades principales, por lo general de 24 a 72 horas hábiles.</p>
+            <h3>Envíos con garantía</h3>
+            <p class="lede">El respaldo no se queda en un chat que después no contesta. Hablas con Deutschway de punta a punta.</p>
             <ul class="ticks">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Hablas con Deutschway si el equipo llega con un problema.</span>
+                <span>Envíos asegurados a toda Venezuela.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>El envío sale asegurado, no suelto en una caja sin nombre.</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Te escribimos cuando sale y cuando está por llegar.</span>
+                <span>Te escribimos cuando el equipo sale y cuando está por llegar.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
                 <span>Antes de pagar te decimos el tiempo real a tu ciudad.</span>
               </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span>Si el equipo llega con un problema, lo resolvemos contigo.</span>
+              </li>
             </ul>
           </article>
           <article class="info-card reveal">
             <h3>Paga como te quede más fácil</h3>
-            <p class="lede">Confirmas el monto por WhatsApp y pagas con el método que ya usas.</p>
+            <p class="lede">Zelle, USDT, efectivo en dólares o pago móvil. Eliges el método al confirmar la cotización.</p>
             <ul class="pays">
               <li><span class="pay-mark">Z</span> Zelle</li>
               <li><span class="pay-mark">₮</span> USDT</li>
               <li><span class="pay-mark">$</span> Efectivo USD</li>
-              <li><span class="pay-mark">Bs</span> Pago móvil / Transferencia</li>
+              <li><span class="pay-mark">Bs</span> Pago Móvil</li>
             </ul>
           </article>
         </div>
+        <p class="abroad-note reveal"><strong>¿Estás en el exterior y quieres enviar un equipo a tu familia en Venezuela?</strong> Escríbenos por WhatsApp. Coordinamos el pago desde afuera y la entrega aquí.</p>
       </div>
     </section>
 
@@ -290,7 +253,7 @@
         <header class="section-head reveal">
           <p class="eyebrow">Dudas</p>
           <h2>Preguntas frecuentes</h2>
-          <p class="lede">Lo que más nos preguntan antes de comprar. Si la tuya no está, la respondes en un mensaje.</p>
+          <p class="lede">Lo técnico, en claro. Si tu caso no está aquí, lo vemos por WhatsApp antes de que pagues.</p>
         </header>
         <div class="faq reveal">
           <article class="acc is-open">
@@ -309,52 +272,39 @@
           <article class="acc">
             <h3>
               <button type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-2">
-                ¿Cuánto tarda en cargar?
+                ¿Cuánto tarda la carga solar?
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-b2">
               <div class="acc-inner">
-                <p>Depende del modelo y de si la estás usando mientras carga. Con corriente de la casa, estas estaciones suelen quedar listas en unas pocas horas. En el mensaje te decimos el tiempo exacto de la unidad que vas a comprar, para que no te quedes con un número de catálogo.</p>
+                <p>Depende del modelo y del panel. Con el panel ideal, la carga aproximada es: RIVER 3 Plus unas 2,5 h, RIVER 3 Max y DELTA 3 Classic unas 3,5 h, DELTA 3 Max unas 6,5 h y DELTA Pro 3 unas 7 h. El sol real, la hora y la sombra cambian ese tiempo. En el catálogo ves el panel ideal y el máximo de cada equipo.</p>
               </div>
             </div>
           </article>
           <article class="acc">
             <h3>
               <button type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-3">
-                ¿Se puede cargar con panel solar?
+                ¿Puedo conectar una nevera o un aire acondicionado?
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-b3">
               <div class="acc-inner">
-                <p>Sí. Tienen entrada para panel solar. La potencia que aceptan cambia según el modelo, casi siempre entre 100 y 200 W. Si ya tienes un panel, mándanos la etiqueta y te decimos si le queda. Si no tienes, te orientamos con uno compatible.</p>
+                <p>Una nevera eficiente sí, a partir del DELTA 3 Classic. El compresor pide un pico al arrancar, por eso las RIVER no se recomiendan para nevera de 150 W. Un aire acondicionado de pared casi nunca entra: consume más de lo que estas estaciones pueden sostener. Cuéntanos el equipo y te decimos con claridad, antes de que pagues.</p>
               </div>
             </div>
           </article>
           <article class="acc">
             <h3>
               <button type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-4">
-                ¿Puedo conectar una nevera o un aire acondicionado?
+                ¿Hacen envíos y dan garantía?
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-b4">
               <div class="acc-inner">
-                <p>Una nevera pequeña, en la mayoría de los casos sí, sobre todo con el Flashfish 600W. El compresor pide un pico al arrancar y eso es lo que hay que mirar, no solo los watts promedio. Un aire acondicionado de pared casi nunca entra: consume más de lo que estas estaciones pueden sostener. Cuéntanos el equipo y te decimos con claridad, antes de que pagues.</p>
-              </div>
-            </div>
-          </article>
-          <article class="acc">
-            <h3>
-              <button type="button" id="faq-b5" aria-expanded="false" aria-controls="faq-5">
-                ¿Hacen envíos a mi ciudad?
-                <span class="chevron" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="faq-5" role="region" aria-labelledby="faq-b5">
-              <div class="acc-inner">
-                <p>Sí, enviamos a toda Venezuela. En las ciudades principales el envío suele tardar de 24 a 72 horas hábiles. Si estás más lejos, te pasamos el tiempo y el costo antes de cerrar la compra. Escríbenos el nombre de tu ciudad y listo.</p>
+                <p>Sí. Enviamos a toda Venezuela, con el equipo asegurado. En las ciudades principales el envío suele tardar de 24 a 72 horas hábiles. Si estás más lejos, te pasamos el tiempo y el costo antes de cerrar la compra. La garantía la atiendes directo con nosotros.</p>
               </div>
             </div>
           </article>
@@ -366,9 +316,9 @@
       <div class="wrap">
         <section class="cta reveal" aria-labelledby="cierre">
           <div class="cta-inner">
-            <p class="eyebrow">Listo cuando se vaya la luz</p>
-            <h2 id="cierre">Dinos qué quieres mantener prendido</h2>
-            <p class="lede">Escríbenos por WhatsApp. Te decimos qué equipo te conviene, el precio con envío y el tiempo de entrega a tu ciudad.</p>
+            <p class="eyebrow">Siguiente paso</p>
+            <h2 id="cierre">Confirma el modelo que te recomendó la calculadora</h2>
+            <p class="lede">Escríbenos por WhatsApp. Te confirmamos disponibilidad, precio con envío y el tiempo de entrega a tu ciudad.</p>
             <a class="btn btn-wa" data-wa>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
               Escribir por WhatsApp
@@ -386,27 +336,24 @@
           <a class="logo" href="#inicio">
             <svg viewBox="0 0 32 32" aria-hidden="true">
               <rect width="32" height="32" rx="8" fill="#0F172A"/>
-              <circle cx="16" cy="13" r="4.2" fill="#25D366"/>
+              <circle cx="16" cy="12.5" r="4.2" fill="#F59E0B"/>
               <path d="M16 6.2v2M16 17.8v2M9.2 13H7.2M24.8 13h-2M11.4 8.4l1.4 1.4M19.2 16.2l1.4 1.4M20.6 8.4 19.2 9.8M12.8 16.2 11.4 17.6" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
               <rect x="8" y="21.5" width="16" height="5.5" rx="2" fill="#F8FAFC"/>
-              <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#0F766E"/>
+              <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#10B981"/>
             </svg>
             Deutschway
           </a>
-          <p class="tagline">Energía del sol</p>
-          <p class="brand-note">Estaciones de energía portátiles para los apagones en Venezuela.</p>
+          <p class="tagline">Energía inteligente</p>
+          <p class="brand-note">Estaciones de respaldo para casas y negocios en Venezuela. Cálculo claro, compra con respaldo.</p>
         </div>
         <div>
           <h3>Contacto</h3>
-          <!-- El número visible sale de WHATSAPP_NUMBER en script.js -->
           <p>WhatsApp: <a id="footer-number" data-wa>+58XXXXXXXXXX</a></p>
-          <!-- Cambia el correo aquí mismo -->
           <p>Correo: <a href="mailto:hola@deutschway.com">hola@deutschway.com</a></p>
           <p>Venezuela</p>
         </div>
         <div>
           <h3>Horario</h3>
-          <!-- Cambia el horario aquí mismo -->
           <p>Lunes a sábado</p>
           <p>8:00 am – 6:00 pm</p>
         </div>
@@ -420,9 +367,10 @@
   </a>
 
   <noscript>
-    <p class="noscript">Para ver los precios y la calculadora, activa JavaScript en el navegador.</p>
+    <p class="noscript">Para ver el catálogo y la calculadora, activa JavaScript en el navegador.</p>
   </noscript>
 
-  <script src="script.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

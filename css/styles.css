@@ -365,6 +365,57 @@ a {
   padding: 24px 0 32px;
 }
 
+.trust-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.trust-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.trust-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.trust-icon,
+.addon-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.trust-icon svg,
+.addon-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.trust-item h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.trust-item p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
 .calc-intro {
   max-width: 720px;
   margin-bottom: 16px;
@@ -1172,17 +1223,77 @@ a {
   font-size: 0.82rem;
 }
 
-.abroad-note {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  color: var(--muted);
+.addons {
+  display: grid;
+  gap: 14px;
 }
 
-.abroad-note strong {
-  color: var(--text);
+.addon-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.addon-card h3 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+}
+
+.addon-meta {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.addon-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.addon-cta {
+  margin-top: auto;
+  min-height: 42px;
+  width: 100%;
+}
+
+.europe-banner {
+  margin-top: 22px;
+  padding: 28px 22px;
+  border-radius: 24px;
+  background: var(--panel);
+  color: white;
+}
+
+.europe-kicker {
+  color: var(--panel-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.europe-banner h3 {
+  margin-top: 8px;
+  max-width: 28rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.europe-banner p:not(.europe-kicker) {
+  margin-top: 10px;
+  max-width: 40rem;
+  color: var(--panel-text);
+}
+
+.europe-banner .btn {
+  margin-top: 18px;
 }
 
 .faq {
@@ -1384,6 +1495,15 @@ a {
 }
 
 @media (min-width: 700px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+  }
+
+  .addons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1457,6 +1577,19 @@ a {
 }
 
 @media (min-width: 980px) {
+  .trust-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .addons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .europe-banner {
+    padding: 36px 40px;
+  }
+
   .devices {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Deutschway: estaciones de energía de respaldo en Venezuela. Calcula tu consumo, elige el modelo exacto y cotiza por WhatsApp.">
-  <meta name="theme-color" content="#090D16">
+  <meta name="theme-color" content="#F8FAFC">
   <meta property="og:title" content="Deutschway — Energía de respaldo exacta para tu casa">
   <meta property="og:description" content="Calcula qué estación necesitas, cuántas horas reales te rinde y cotiza por WhatsApp. Envíos a toda Venezuela.">
   <meta property="og:type" content="website">
@@ -23,13 +23,13 @@
   <!-- WhatsApp, precios y consumos: js/config.js -->
   <header class="nav-wrap">
     <div class="wrap nav">
-      <a class="logo" href="#inicio" aria-label="Deutschway, inicio">
+      <a class="logo" href="#calculadora" aria-label="Deutschway, inicio">
         <svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1E293B"/>
-          <circle cx="16" cy="12.5" r="4.2" fill="#F59E0B"/>
+          <rect width="32" height="32" rx="8" fill="#0F172A"/>
+          <circle cx="16" cy="12.5" r="4.2" fill="#34D399"/>
           <path d="M16 6.2v2M16 17.8v2M9.2 13H7.2M24.8 13h-2M11.4 8.4l1.4 1.4M19.2 16.2l1.4 1.4M20.6 8.4 19.2 9.8M12.8 16.2 11.4 17.6" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
           <rect x="8" y="21.5" width="16" height="5.5" rx="2" fill="#F8FAFC"/>
-          <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#10B981"/>
+          <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#059669"/>
         </svg>
         Deutschway
       </a>
@@ -53,80 +53,51 @@
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="wrap hero-inner">
-        <p class="pill">Energía portátil · Venezuela</p>
-        <h1>Tu casa nunca se apaga.</h1>
-        <p class="lede">Estaciones EcoFlow silenciosas, sin gasolina y listas para 110–120 V. Calcula en segundos qué equipo necesitas.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculadora">Calcular mi equipo</a>
-          <a class="btn btn-ghost" href="#productos">Ver los 5 modelos</a>
-        </div>
-        <figure class="hero-visual">
-          <img src="assets/img/hero.png" alt="Estación EcoFlow de respaldo para el hogar" width="900" height="394">
-          <figcaption class="hero-visual-stage">
-            <p>Estaciones EcoFlow</p>
-            <ul>
-              <li>10 ms UPS</li>
-              <li>0 dB Silenciosa</li>
-              <li>120 V / 60 Hz</li>
-            </ul>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="section calc-section" id="calculadora">
       <div class="wrap wrap-calc">
         <header class="section-head calc-intro">
           <p class="eyebrow">Calculadora</p>
           <h2>¿Qué estación necesitas?</h2>
-          <p class="lede">Marca los equipos y las horas. El resultado se actualiza al instante.</p>
+          <p class="lede">Marca lo que quieres usar y te decimos qué estación te conviene.</p>
+          <div class="quick-picks">
+            <p class="quick-label">O elige una combinación rápida:</p>
+            <div class="presets" id="presets"></div>
+          </div>
         </header>
 
         <div class="calc-shell">
-          <div class="calc-toolbar">
-            <div>
-              <span class="field-label">Atajos rápidos</span>
-              <div class="presets" id="presets"></div>
-            </div>
-            <div>
-              <span class="field-label" id="hours-label">Horas</span>
-              <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
-            </div>
-          </div>
-
           <div class="calc-devices">
-            <span class="field-label">Equipos que quieres mantener encendidos</span>
+            <h3 class="step-title" id="devices-label">1. ¿Qué quieres mantener encendido?</h3>
             <div class="devices" id="devices"></div>
           </div>
 
+          <div class="calc-hours">
+            <h3 class="step-title" id="hours-label">2. ¿Por cuántas horas?</h3>
+            <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
+          </div>
+
           <aside class="result" id="result" aria-live="polite">
-            <div class="result-main">
-              <div>
-                <p class="result-kicker">Consumo total</p>
-                <p class="result-watts"><strong id="total-w">0</strong> <span>W</span></p>
-              </div>
-              <div class="result-rec">
-                <p class="result-kicker">Modelo recomendado</p>
-                <h3 id="rec-name">Elige tus equipos</h3>
-                <p class="rec-hours" id="rec-hours">—</p>
-                <p class="rec-meta" id="rec-meta">La recomendación aparece al marcar al menos un equipo.</p>
-              </div>
+            <p class="result-empty" id="result-empty">Toca arriba al menos un equipo para ver tu recomendación</p>
+            <div class="result-ready" id="result-ready" hidden>
+              <p class="result-kicker">Te recomendamos</p>
+              <h3 id="rec-name">DELTA 3 Max</h3>
+              <p class="rec-hours" id="rec-hours">Te dura unas 8 horas</p>
+              <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
+                Pedir esta estación por WhatsApp
+              </a>
             </div>
-            <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
-            <p class="picked" id="picked-list"></p>
-            <p class="verdict" id="verdict"></p>
-            <p class="note" id="fridge-note" hidden></p>
-            <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-              Cotizar este equipo por WhatsApp
-            </a>
             <details class="picks-more">
               <summary>Ver horas de los 5 modelos</summary>
+              <p class="rec-meta" id="rec-meta"></p>
+              <p class="picked" id="picked-list"></p>
+              <p class="result-watts"><strong id="total-w">0</strong> <span>W en total</span></p>
+              <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
+              <p class="verdict" id="verdict"></p>
+              <p class="note" id="fridge-note" hidden></p>
               <div class="picks" id="picks"></div>
+              <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
             </details>
-            <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
           </aside>
         </div>
       </div>
@@ -360,13 +331,13 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="logo" href="#inicio">
+          <a class="logo" href="#calculadora">
             <svg viewBox="0 0 32 32" aria-hidden="true">
               <rect width="32" height="32" rx="8" fill="#0F172A"/>
-              <circle cx="16" cy="12.5" r="4.2" fill="#F59E0B"/>
+              <circle cx="16" cy="12.5" r="4.2" fill="#34D399"/>
               <path d="M16 6.2v2M16 17.8v2M9.2 13H7.2M24.8 13h-2M11.4 8.4l1.4 1.4M19.2 16.2l1.4 1.4M20.6 8.4 19.2 9.8M12.8 16.2 11.4 17.6" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
               <rect x="8" y="21.5" width="16" height="5.5" rx="2" fill="#F8FAFC"/>
-              <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#10B981"/>
+              <rect x="10" y="23.2" width="8" height="2" rx="1" fill="#059669"/>
             </svg>
             Deutschway
           </a>

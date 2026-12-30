@@ -38,6 +38,15 @@ function formatHours(hours) {
   return `${text} h`;
 }
 
+function formatDuration(hours) {
+  if (!Number.isFinite(hours)) return "Sin dato de duración";
+  if (hours >= 99) return "Te dura más de 99 horas";
+  const rounded = Math.round(hours * 10) / 10;
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace(".", ",");
+  const unit = rounded === 1 ? "hora" : "horas";
+  return `Te dura unas ${text} ${unit}`;
+}
+
 function formatWh(value) {
   return `${new Intl.NumberFormat("es-VE").format(value)} Wh`;
 }
@@ -166,7 +175,7 @@ function renderProducts() {
     link.href = waUrl(
       `Hola Deutschway, quiero cotizar el ${product.name} (${product.capacityWh} Wh, ${product.outputW} W). ¿Me confirman precio, disponibilidad y envío?`
     );
-    link.append(waIcon(), document.createTextNode("Cotizar por WhatsApp"));
+    link.append(waIcon(), document.createTextNode("Consultar por WhatsApp"));
 
     foot.append(price, note, link);
     body.append(title, stats, purpose, solar, runtime, foot);
@@ -274,9 +283,9 @@ function renderCalculator() {
     wrap.append(label);
 
     if (item.wattsOptions) {
+      wrap.classList.add("device-wrap-fridge");
       const options = document.createElement("div");
       options.className = "watt-options";
-      options.hidden = true;
       options.dataset.wattOptions = item.id;
       item.wattsOptions.forEach((value) => {
         const button = document.createElement("button");
@@ -353,9 +362,6 @@ function updateCalculator() {
   const minOut = Math.min(...PRODUCTS.map((product) => product.outputW));
   const fridgeOn = chosen.some((item) => item.id === "nevera");
 
-  const fridgeOptions = document.querySelector("[data-watt-options='nevera']");
-  if (fridgeOptions) fridgeOptions.hidden = !fridgeOn;
-
   const fridgeWattsLabel = document.querySelector("[data-watts-for='nevera']");
   if (fridgeWattsLabel) {
     fridgeWattsLabel.textContent = fridgeOn ? `${fridgeWatts} W` : "80 / 150 W";
@@ -407,11 +413,16 @@ function updateCalculator() {
     bar.dataset.level = level;
   }
 
+  const emptyState = document.querySelector("#result-empty");
+  const readyState = document.querySelector("#result-ready");
+  if (emptyState) emptyState.hidden = totalW > 0;
+  if (readyState) readyState.hidden = totalW <= 0;
+
   const picked = document.querySelector("#picked-list");
   if (picked) {
     picked.textContent = chosen.length
       ? `Vas a alimentar: ${chosen.map((item) => `${item.name} (${item.watts} W)`).join(", ")}.`
-      : "Marca los equipos que quieres mantener encendidos.";
+      : "";
   }
 
   const recName = document.querySelector("#rec-name");
@@ -419,17 +430,17 @@ function updateCalculator() {
   const recMeta = document.querySelector("#rec-meta");
   if (recName && recHours && recMeta) {
     if (reason === "empty") {
-      recName.textContent = "Elige tus equipos";
-      recHours.textContent = "—";
-      recMeta.textContent = "La recomendación aparece al marcar al menos un equipo.";
+      recName.textContent = "";
+      recHours.textContent = "";
+      recMeta.textContent = "";
     } else if (recommended) {
       const best = ranked.find((item) => item.product.id === recommended.id);
       recName.textContent = recommended.name;
-      recHours.textContent = formatHours(best.hours);
+      recHours.textContent = formatDuration(best.hours);
       recMeta.textContent = `${formatWh(recommended.capacityWh)} · ${recommended.outputW} W · ${formatPrice(recommended)}`;
     } else {
       recName.textContent = "Ningún modelo cubre esta carga";
-      recHours.textContent = "—";
+      recHours.textContent = "Prueba quitando un equipo grande";
       recMeta.textContent = `El consumo de ${totalW} W supera lo que estos equipos pueden sostener.`;
     }
   }
@@ -479,7 +490,7 @@ function updateCalculator() {
   if (verdict) {
     verdict.className = "verdict";
     if (reason === "empty") {
-      verdict.textContent = "Marca lo que quieres mantener encendido y te decimos qué estación te conviene.";
+      verdict.textContent = "";
     } else if (reason === "full") {
       verdict.classList.add("is-ok");
       const smallerMissed = ranked.some(
@@ -588,24 +599,6 @@ function initNav() {
   });
 }
 
-function initHeroVisual() {
-  const figure = document.querySelector(".hero-visual");
-  const image = figure?.querySelector("img");
-  if (!figure || !image) return;
-
-  const showFallback = () => {
-    figure.classList.add("is-empty");
-    image.remove();
-  };
-
-  if (image.complete && image.naturalWidth === 0) {
-    showFallback();
-    return;
-  }
-
-  image.addEventListener("error", showFallback);
-}
-
 function initReveal() {
   const nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;
@@ -632,5 +625,4 @@ renderCompareTable();
 renderCalculator();
 initFaq();
 initNav();
-initHeroVisual();
 initReveal();

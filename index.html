@@ -13,17 +13,209 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (!localStorage.getItem("dw_intro_seen")) document.documentElement.classList.add("dw-intro-boot");
+      const saved = localStorage.getItem("dw_lang");
+      const langs = [...(navigator.languages || []), navigator.language].filter(Boolean);
+      const russian = langs.some((item) => String(item).toLowerCase().startsWith("ru"));
+      const lang = saved === "ru" || saved === "es" ? saved : russian ? "ru" : "es";
+      document.documentElement.lang = lang;
+    } catch (e) {}
+  </script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="skip" href="#contenido" data-i18n="skipContent">Saltar al contenido</a>
+
+  <div class="dw-intro" id="dw-intro" hidden>
+    <button class="dw-intro-skip" id="dw-intro-skip" type="button" data-i18n="introSkip">Saltar →</button>
+    <div class="dw-intro-wrap">
+      <div class="dw-intro-stage" aria-hidden="true">
+        <svg class="dw-intro-svg" viewBox="0 0 760 480" role="img" data-i18n-aria="introAria" aria-label="Historia visual: una estación portátil Deutschway recorre la casa y mantiene cada habitación encendida">
+          <defs>
+            <clipPath id="dw-window-clip">
+              <rect x="516" y="108" width="192" height="96" rx="10"/>
+            </clipPath>
+            <linearGradient id="dw-night" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0F172A"/>
+              <stop offset="1" stop-color="#1E293B"/>
+            </linearGradient>
+          </defs>
+          <rect class="dw-wall" x="0" y="0" width="760" height="368"/>
+          <rect class="dw-base" x="0" y="352" width="760" height="16"/>
+          <rect class="dw-floor" x="0" y="368" width="760" height="112"/>
+          <path class="dw-plank" d="M0 396 H760 M0 424 H760 M0 452 H760 M120 368 V480 M280 368 V480 M440 368 V480 M600 368 V480"/>
+
+          <g class="dw-room dw-room-present">
+            <g class="dw-charge">
+              <g class="dw-solar">
+                <circle class="dw-sun" cx="92" cy="78" r="10"/>
+                <path class="dw-sun-ray" d="M92 60 V66 M92 90 V96 M74 78 H80 M104 78 H110 M80 66 L84 70 M100 86 L104 90 M104 66 L100 70 M84 86 L80 90"/>
+                <rect class="dw-sill" x="28" y="128" width="96" height="8" rx="2"/>
+                <g transform="translate(36 78) rotate(-10 38 24)">
+                  <rect x="0" y="0" width="76" height="46" rx="4"/>
+                  <path d="M0 15 H76 M0 30 H76 M25 0 V46 M50 0 V46"/>
+                </g>
+              </g>
+              <path class="dw-solar-cable" d="M74 124 V168 H168 V304 H292"/>
+              <rect class="dw-outlet" x="168" y="318" width="24" height="28" rx="4"/>
+              <circle class="dw-outlet-hole" cx="176" cy="332" r="2.2"/>
+              <circle class="dw-outlet-hole" cx="184" cy="332" r="2.2"/>
+              <path class="dw-charge-cord" d="M192 332 H248 V304 H292"/>
+            </g>
+          </g>
+
+          <g class="dw-room dw-room-office">
+            <rect class="dw-desk" x="248" y="292" width="300" height="18" rx="4"/>
+            <rect class="dw-desk-leg" x="268" y="310" width="12" height="48" rx="3"/>
+            <rect class="dw-desk-leg" x="516" y="310" width="12" height="48" rx="3"/>
+            <g class="dw-laptop">
+              <rect class="dw-laptop-base" x="292" y="268" width="92" height="24" rx="4"/>
+              <rect class="dw-laptop-screen" x="300" y="214" width="76" height="54" rx="5"/>
+            </g>
+            <g class="dw-router">
+              <rect class="dw-router-body" x="468" y="262" width="42" height="28" rx="6"/>
+              <rect class="dw-router-ant" x="476" y="244" width="4" height="20" rx="1"/>
+              <rect class="dw-router-ant" x="498" y="244" width="4" height="20" rx="1"/>
+              <circle class="dw-router-led" cx="489" cy="276" r="3.4"/>
+              <g class="dw-wifi">
+                <path d="M472 236 q17 -14 34 0"/>
+                <path d="M479 243 q10 -8 20 0"/>
+              </g>
+            </g>
+            <g class="dw-cables" fill="none">
+              <path class="dw-cable" d="M128 348 H220 V280 H300"/>
+              <path class="dw-cable" d="M128 348 H430 V290 H468"/>
+            </g>
+          </g>
+
+          <g class="dw-room dw-room-kitchen">
+            <rect class="dw-counter" x="168" y="286" width="250" height="72" rx="8"/>
+            <rect class="dw-counter-top" x="160" y="274" width="266" height="16" rx="4"/>
+            <g class="dw-fridge">
+              <rect class="dw-fridge-body" x="548" y="148" width="118" height="220" rx="12"/>
+              <path class="dw-fridge-line" d="M548 236 H666"/>
+              <rect class="dw-fridge-handle" x="638" y="176" width="7" height="32" rx="3"/>
+              <rect class="dw-fridge-handle" x="638" y="262" width="7" height="42" rx="3"/>
+              <circle class="dw-fridge-light" cx="572" cy="172" r="5"/>
+            </g>
+            <g class="dw-cables" fill="none">
+              <path class="dw-cable" d="M508 348 H548 V300"/>
+            </g>
+          </g>
+
+          <g class="dw-room dw-room-living">
+            <g class="dw-lights">
+              <circle class="dw-bulb" cx="88" cy="118" r="10"/>
+              <circle class="dw-bulb" cx="124" cy="108" r="12"/>
+              <circle class="dw-bulb" cx="160" cy="118" r="10"/>
+            </g>
+            <g class="dw-cabinet">
+              <rect class="dw-cabinet-body" x="214" y="300" width="220" height="68" rx="8"/>
+              <rect class="dw-cabinet-door" x="228" y="314" width="88" height="40" rx="5"/>
+              <rect class="dw-cabinet-door" x="332" y="314" width="88" height="40" rx="5"/>
+              <circle class="dw-knob" cx="304" cy="334" r="3"/>
+              <circle class="dw-knob" cx="344" cy="334" r="3"/>
+            </g>
+            <g class="dw-tv">
+              <rect class="dw-tv-body" x="236" y="198" width="176" height="104" rx="8"/>
+              <rect class="dw-tv-screen" x="248" y="210" width="152" height="80" rx="4"/>
+              <rect class="dw-tv-stand" x="304" y="302" width="40" height="8" rx="2"/>
+            </g>
+            <g class="dw-fan">
+              <circle class="dw-fan-cage" cx="560" cy="236" r="40"/>
+              <g class="dw-fan-blades">
+                <ellipse cx="560" cy="216" rx="10" ry="20"/>
+                <ellipse cx="578" cy="246" rx="10" ry="20" transform="rotate(120 560 236)"/>
+                <ellipse cx="542" cy="246" rx="10" ry="20" transform="rotate(240 560 236)"/>
+              </g>
+              <circle class="dw-fan-hub" cx="560" cy="236" r="7"/>
+              <rect class="dw-fan-stem" x="555" y="246" width="10" height="100" rx="4"/>
+              <ellipse class="dw-fan-base" cx="560" cy="352" rx="30" ry="8"/>
+            </g>
+            <g class="dw-cables" fill="none">
+              <path class="dw-cable" d="M128 348 H214 V334"/>
+              <path class="dw-cable" d="M128 348 H560 V352"/>
+              <path class="dw-cable" d="M88 286 V128"/>
+            </g>
+          </g>
+
+          <g class="dw-room dw-room-bedroom">
+            <g class="dw-window">
+              <rect class="dw-window-frame" x="508" y="100" width="208" height="112" rx="14"/>
+              <g clip-path="url(#dw-window-clip)">
+                <rect class="dw-window-night" x="516" y="108" width="192" height="96" fill="url(#dw-night)"/>
+                <circle class="dw-moon" cx="668" cy="128" r="11"/>
+                <circle class="dw-moon-cut" cx="674" cy="124" r="9"/>
+              </g>
+              <path class="dw-window-bar" d="M612 108 V204 M516 156 H708"/>
+            </g>
+            <g class="dw-bed">
+              <rect class="dw-bed-base" x="248" y="292" width="250" height="66" rx="10"/>
+              <rect class="dw-bed-sheet" x="248" y="268" width="250" height="36" rx="10"/>
+              <rect class="dw-pillow" x="268" y="248" width="72" height="28" rx="10"/>
+              <rect class="dw-headboard" x="248" y="214" width="18" height="120" rx="6"/>
+            </g>
+            <g class="dw-lamp">
+              <rect class="dw-lamp-stem" x="214" y="268" width="6" height="84" rx="2"/>
+              <path class="dw-lamp-shade" d="M196 268 h42 l-8 -28 h-26 z"/>
+              <ellipse class="dw-lamp-glow" cx="217" cy="292" rx="28" ry="10"/>
+            </g>
+            <g class="dw-cpap">
+              <rect class="dw-cpap-body" x="430" y="248" width="52" height="28" rx="6"/>
+              <path class="dw-cpap-tube" d="M482 262 h28"/>
+              <circle class="dw-cpap-led" cx="444" cy="262" r="3"/>
+            </g>
+            <g class="dw-fan dw-fan-small">
+              <circle class="dw-fan-cage" cx="560" cy="292" r="28"/>
+              <g class="dw-fan-blades">
+                <ellipse cx="560" cy="278" rx="7" ry="14"/>
+                <ellipse cx="572" cy="300" rx="7" ry="14" transform="rotate(120 560 292)"/>
+                <ellipse cx="548" cy="300" rx="7" ry="14" transform="rotate(240 560 292)"/>
+              </g>
+              <circle class="dw-fan-hub" cx="560" cy="292" r="5"/>
+              <rect class="dw-fan-stem" x="556" y="300" width="8" height="52" rx="3"/>
+              <ellipse class="dw-fan-base" cx="560" cy="354" rx="22" ry="6"/>
+            </g>
+            <g class="dw-cables" fill="none">
+              <path class="dw-cable" d="M128 348 H217 V352"/>
+              <path class="dw-cable" d="M128 348 H520 V262 H482"/>
+              <path class="dw-cable" d="M128 348 H560 V354"/>
+            </g>
+          </g>
+
+          <g class="dw-room dw-room-close"></g>
+
+          <g class="dw-station-mover">
+            <g class="dw-station">
+              <path class="dw-station-handle" d="M16 22 C16 2 64 2 64 22"/>
+              <rect class="dw-station-body" x="0" y="20" width="80" height="58" rx="11"/>
+              <rect class="dw-station-port" x="-3" y="42" width="7" height="12" rx="2"/>
+              <rect class="dw-station-screen" x="10" y="30" width="60" height="16" rx="4"/>
+              <text class="dw-station-name" x="40" y="64" text-anchor="middle">Deutschway</text>
+            </g>
+          </g>
+        </svg>
+        <div class="dw-intro-captions">
+          <p class="dw-intro-caption" id="dw-intro-caption"></p>
+          <p class="dw-intro-sub" id="dw-intro-sub"></p>
+        </div>
+      </div>
+      <div class="dw-intro-controls">
+        <button class="dw-intro-pause" id="dw-intro-pause" type="button" data-i18n="introPause">Pausa</button>
+        <button class="dw-intro-next" id="dw-intro-next" type="button" data-i18n="introNext">Siguiente →</button>
+        <div class="dw-intro-progress" aria-hidden="true"><span id="dw-intro-bar"></span></div>
+      </div>
+    </div>
+  </div>
 
   <!-- WhatsApp, precios y consumos: js/config.js -->
   <header class="nav-wrap">
     <div class="wrap nav">
-      <a class="logo" href="#calculadora" aria-label="Deutschway, inicio">
+      <a class="logo" href="#calculadora" data-i18n-aria="logoAria" aria-label="Deutschway, inicio">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#0F172A"/>
           <circle cx="16" cy="12.5" r="4.2" fill="#34D399"/>
@@ -34,18 +226,24 @@
         Deutschway
       </a>
       <div class="nav-right">
-        <nav class="menu" id="menu" aria-label="Principal">
-          <a href="#calculadora">Calculadora</a>
-          <a href="#productos">Catálogo</a>
-          <a href="#comparar">Comparar</a>
-          <a href="#pagos">Pagos y envíos</a>
-          <a href="#preguntas">Preguntas</a>
+        <nav class="menu" id="menu" data-i18n-aria="navAria" aria-label="Principal">
+          <a href="#calculadora" data-i18n="navCalc">Calculadora</a>
+          <a href="#productos" data-i18n="navCatalog">Catálogo</a>
+          <a href="#comparar" data-i18n="navCompare">Comparar</a>
+          <a href="#pagos" data-i18n="navPay">Pagos y envíos</a>
+          <a href="#preguntas" data-i18n="navFaq">Preguntas</a>
         </nav>
+        <button class="nav-story" id="intro-replay" type="button" data-i18n="navStory">▶ Esto somos</button>
+        <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Idioma">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
         <a class="btn btn-wa nav-wa" data-wa aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
           <span>WhatsApp</span>
         </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menuOpen" aria-label="Abrir menú">
           <span></span>
         </button>
       </div>
@@ -56,20 +254,20 @@
     <section class="section calc-section" id="calculadora">
       <div class="wrap wrap-calc">
         <header class="section-head calc-intro">
-          <p class="eyebrow">Calculadora</p>
-          <h2>¿Qué estación necesitas?</h2>
-          <p class="lede">Elige una habitación, enciende los equipos y te recomendamos el modelo.</p>
+          <p class="eyebrow" data-i18n="calcEyebrow">Calculadora</p>
+          <h2 data-i18n="calcTitle">¿Qué estación necesitas?</h2>
+          <p class="lede" data-i18n="calcLede">Elige una habitación, enciende los equipos y te recomendamos el modelo.</p>
         </header>
 
         <div class="calc-shell">
           <div class="calc-stage">
-            <div class="room-tabs" id="room-tabs" role="tablist" aria-label="Habitaciones de la casa">
-              <button type="button" role="tab" id="tab-sala" data-room="sala" aria-selected="true" aria-controls="house">Sala</button>
-              <button type="button" role="tab" id="tab-oficina" data-room="oficina" aria-selected="false" aria-controls="house">Oficina</button>
-              <button type="button" role="tab" id="tab-cocina" data-room="cocina" aria-selected="false" aria-controls="house">Cocina</button>
-              <button type="button" role="tab" id="tab-cuarto" data-room="cuarto" aria-selected="false" aria-controls="house">Cuarto</button>
+            <div class="room-tabs" id="room-tabs" role="tablist" data-i18n-aria="roomsAria" aria-label="Habitaciones de la casa">
+              <button type="button" role="tab" id="tab-sala" data-room="sala" aria-selected="true" aria-controls="house" data-i18n="roomSala">Sala</button>
+              <button type="button" role="tab" id="tab-oficina" data-room="oficina" aria-selected="false" aria-controls="house" data-i18n="roomOficina">Oficina</button>
+              <button type="button" role="tab" id="tab-cocina" data-room="cocina" aria-selected="false" aria-controls="house" data-i18n="roomCocina">Cocina</button>
+              <button type="button" role="tab" id="tab-cuarto" data-room="cuarto" aria-selected="false" aria-controls="house" data-i18n="roomCuarto">Cuarto</button>
             </div>
-            <p class="house-hint" id="devices-label">Toca un equipo o usa la lista de abajo. Lo que marques se suma aunque cambies de habitación.</p>
+            <p class="house-hint" id="devices-label" data-i18n="houseHint">Toca un equipo o usa la lista de abajo. Lo que marques se suma aunque cambies de habitación.</p>
             <div class="house-scroll">
               <svg class="house-svg" id="house" viewBox="0 0 640 360" role="group" aria-labelledby="devices-label">
                 <defs>
@@ -101,39 +299,39 @@
                     <path class="cable" data-cable="tv" d="M498 168 C400 176 250 186 148 198"/>
                     <path class="cable" data-cable="ventilador" d="M248 248 C210 236 170 220 136 206"/>
                   </g>
-                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaLuces" aria-label="3 Bombillos LED, 27 W">
                     <circle class="iso-hit" cx="320" cy="58" r="28"/>
                     <circle class="iso-bulb" cx="300" cy="58" r="8"/>
                     <circle class="iso-bulb" cx="320" cy="52" r="9"/>
                     <circle class="iso-bulb" cx="340" cy="58" r="8"/>
-                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle" data-i18n="deviceLuces">3 Bombillos LED</text>
                     <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
                   </g>
-                  <g class="iso-device" data-device="router" role="button" tabindex="0" aria-pressed="false" aria-label="Router + módem, 15 W">
+                  <g class="iso-device" data-device="router" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaRouter" aria-label="Router + módem, 15 W">
                     <circle class="iso-hit" cx="230" cy="128" r="32"/>
                     <polygon class="iso-top" points="230,112 258,124 230,136 202,124"/>
                     <polygon class="iso-left" points="202,124 230,136 230,152 202,140"/>
                     <polygon class="iso-right" points="230,136 258,124 258,140 230,152"/>
                     <path class="iso-accent" d="M220 114 v-12 M230 111 v-14 M240 114 v-12"/>
-                    <text class="iso-label" x="230" y="170" text-anchor="middle">Router + módem</text>
+                    <text class="iso-label" x="230" y="170" text-anchor="middle" data-i18n="deviceRouter">Router + módem</text>
                     <text class="iso-watts" x="230" y="182" text-anchor="middle">15 W</text>
                   </g>
-                  <g class="iso-device" data-device="tv" role="button" tabindex="0" aria-pressed="false" aria-label="TV 50 pulgadas, 90 W">
+                  <g class="iso-device" data-device="tv" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaTv" aria-label="TV 50 pulgadas, 90 W">
                     <circle class="iso-hit" cx="498" cy="156" r="36"/>
                     <polygon class="iso-top" points="498,128 546,148 498,168 450,148"/>
                     <polygon class="iso-left" points="450,148 498,168 498,196 450,176"/>
                     <polygon class="iso-right" points="498,168 546,148 546,176 498,196"/>
                     <polygon class="iso-screen" points="462,152 498,168 498,188 462,172"/>
-                    <text class="iso-label" x="498" y="214" text-anchor="middle">TV 50"</text>
+                    <text class="iso-label" x="498" y="214" text-anchor="middle" data-i18n="deviceTv">TV 50"</text>
                     <text class="iso-watts" x="498" y="226" text-anchor="middle">90 W</text>
                   </g>
-                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" aria-label="Ventilador, 60 W">
+                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaFan" aria-label="Ventilador, 60 W">
                     <circle class="iso-hit" cx="248" cy="246" r="32"/>
                     <ellipse class="iso-top" cx="248" cy="232" rx="24" ry="12"/>
                     <circle class="iso-fan" cx="248" cy="232" r="7"/>
                     <path class="iso-accent" d="M248 232 l12 -6 M248 232 l-11 7 M248 232 l3 11"/>
                     <rect class="iso-left" x="242" y="242" width="12" height="20" rx="2"/>
-                    <text class="iso-label" x="248" y="278" text-anchor="middle">Ventilador</text>
+                    <text class="iso-label" x="248" y="278" text-anchor="middle" data-i18n="deviceFan">Ventilador</text>
                     <text class="iso-watts" x="248" y="290" text-anchor="middle">60 W</text>
                   </g>
                   <g class="iso-station" aria-hidden="true">
@@ -157,37 +355,37 @@
                     <path class="cable" data-cable="pc" d="M318 214 C390 206 460 200 520 196"/>
                     <path class="cable" data-cable="router" d="M268 168 C340 168 430 176 520 188"/>
                   </g>
-                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaLuces" aria-label="3 Bombillos LED, 27 W">
                     <circle class="iso-hit" cx="320" cy="58" r="28"/>
                     <circle class="iso-bulb" cx="300" cy="58" r="8"/>
                     <circle class="iso-bulb" cx="320" cy="52" r="9"/>
                     <circle class="iso-bulb" cx="340" cy="58" r="8"/>
-                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle" data-i18n="deviceLuces">3 Bombillos LED</text>
                     <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
                   </g>
-                  <g class="iso-device" data-device="laptop" role="button" tabindex="0" aria-pressed="false" aria-label="Laptop, 50 W">
+                  <g class="iso-device" data-device="laptop" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaLaptop" aria-label="Laptop, 50 W">
                     <circle class="iso-hit" cx="214" cy="236" r="32"/>
                     <polygon class="iso-top" points="214,220 248,234 214,248 180,234"/>
                     <polygon class="iso-screen" points="188,210 214,222 214,238 188,226"/>
-                    <text class="iso-label" x="214" y="266" text-anchor="middle">Laptop</text>
+                    <text class="iso-label" x="214" y="266" text-anchor="middle" data-i18n="deviceLaptop">Laptop</text>
                     <text class="iso-watts" x="214" y="278" text-anchor="middle">50 W</text>
                   </g>
-                  <g class="iso-device" data-device="pc" role="button" tabindex="0" aria-pressed="false" aria-label="PC de escritorio, 150 W">
+                  <g class="iso-device" data-device="pc" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaPc" aria-label="PC de escritorio, 150 W">
                     <circle class="iso-hit" cx="318" cy="214" r="34"/>
                     <polygon class="iso-top" points="300,190 324,200 300,210 276,200"/>
                     <polygon class="iso-left" points="276,200 300,210 300,238 276,228"/>
                     <polygon class="iso-right" points="300,210 324,200 324,228 300,238"/>
                     <polygon class="iso-screen" points="328,192 360,206 360,228 328,214"/>
-                    <text class="iso-label" x="318" y="256" text-anchor="middle">PC de escritorio</text>
+                    <text class="iso-label" x="318" y="256" text-anchor="middle" data-i18n="devicePc">PC de escritorio</text>
                     <text class="iso-watts" x="318" y="268" text-anchor="middle">150 W</text>
                   </g>
-                  <g class="iso-device" data-device="router" role="button" tabindex="0" aria-pressed="false" aria-label="Router + módem, 15 W">
+                  <g class="iso-device" data-device="router" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaRouter" aria-label="Router + módem, 15 W">
                     <circle class="iso-hit" cx="268" cy="164" r="30"/>
                     <polygon class="iso-top" points="268,150 292,160 268,170 244,160"/>
                     <polygon class="iso-left" points="244,160 268,170 268,184 244,174"/>
                     <polygon class="iso-right" points="268,170 292,160 292,174 268,184"/>
                     <path class="iso-accent" d="M260 151 v-10 M268 148 v-12 M276 151 v-10"/>
-                    <text class="iso-label" x="268" y="200" text-anchor="middle">Router + módem</text>
+                    <text class="iso-label" x="268" y="200" text-anchor="middle" data-i18n="deviceRouter">Router + módem</text>
                     <text class="iso-watts" x="268" y="212" text-anchor="middle">15 W</text>
                   </g>
                   <g class="iso-station" aria-hidden="true">
@@ -210,30 +408,30 @@
                     <path class="cable" data-cable="nevera" d="M268 214 C220 204 170 194 128 188"/>
                     <path class="cable" data-cable="ventilador" d="M372 248 C300 230 210 210 132 200"/>
                   </g>
-                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaLuces" aria-label="3 Bombillos LED, 27 W">
                     <circle class="iso-hit" cx="320" cy="58" r="28"/>
                     <circle class="iso-bulb" cx="300" cy="58" r="8"/>
                     <circle class="iso-bulb" cx="320" cy="52" r="9"/>
                     <circle class="iso-bulb" cx="340" cy="58" r="8"/>
-                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle" data-i18n="deviceLuces">3 Bombillos LED</text>
                     <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
                   </g>
-                  <g class="iso-device" data-device="nevera" role="button" tabindex="0" aria-pressed="false" aria-label="Nevera eficiente, 80 o 150 W">
+                  <g class="iso-device" data-device="nevera" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaFridge" aria-label="Nevera eficiente, 80 o 150 W">
                     <circle class="iso-hit" cx="268" cy="214" r="36"/>
                     <polygon class="iso-top" points="268,168 304,184 268,200 232,184"/>
                     <polygon class="iso-left" points="232,184 268,200 268,248 232,232"/>
                     <polygon class="iso-right" points="268,200 304,184 304,232 268,248"/>
                     <path class="iso-accent" d="M268 200 v48"/>
-                    <text class="iso-label" x="268" y="268" text-anchor="middle">Nevera eficiente</text>
+                    <text class="iso-label" x="268" y="268" text-anchor="middle" data-i18n="deviceFridge">Nevera eficiente</text>
                     <text class="iso-watts" data-house-watts="nevera" x="268" y="280" text-anchor="middle">80 / 150 W</text>
                   </g>
-                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" aria-label="Ventilador, 60 W">
+                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaFan" aria-label="Ventilador, 60 W">
                     <circle class="iso-hit" cx="372" cy="246" r="32"/>
                     <ellipse class="iso-top" cx="372" cy="232" rx="24" ry="12"/>
                     <circle class="iso-fan" cx="372" cy="232" r="7"/>
                     <path class="iso-accent" d="M372 232 l12 -6 M372 232 l-11 7 M372 232 l3 11"/>
                     <rect class="iso-left" x="366" y="242" width="12" height="20" rx="2"/>
-                    <text class="iso-label" x="372" y="278" text-anchor="middle">Ventilador</text>
+                    <text class="iso-label" x="372" y="278" text-anchor="middle" data-i18n="deviceFan">Ventilador</text>
                     <text class="iso-watts" x="372" y="290" text-anchor="middle">60 W</text>
                   </g>
                   <g class="iso-station" aria-hidden="true">
@@ -257,38 +455,38 @@
                     <path class="cable" data-cable="ventilador" d="M292 262 C360 236 450 214 520 200"/>
                     <path class="cable" data-cable="tv" d="M430 156 C470 164 500 176 524 188"/>
                   </g>
-                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaLuces" aria-label="3 Bombillos LED, 27 W">
                     <circle class="iso-hit" cx="320" cy="58" r="28"/>
                     <circle class="iso-bulb" cx="300" cy="58" r="8"/>
                     <circle class="iso-bulb" cx="320" cy="52" r="9"/>
                     <circle class="iso-bulb" cx="340" cy="58" r="8"/>
-                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle" data-i18n="deviceLuces">3 Bombillos LED</text>
                     <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
                   </g>
-                  <g class="iso-device" data-device="cpap" role="button" tabindex="0" aria-pressed="false" aria-label="CPAP, 40 W">
+                  <g class="iso-device" data-device="cpap" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaCpap" aria-label="CPAP, 40 W">
                     <circle class="iso-hit" cx="214" cy="236" r="32"/>
                     <polygon class="iso-top" points="214,214 244,228 214,242 184,228"/>
                     <polygon class="iso-left" points="184,228 214,242 214,262 184,248"/>
                     <polygon class="iso-right" points="214,242 244,228 244,248 214,262"/>
-                    <text class="iso-label" x="214" y="280" text-anchor="middle">CPAP</text>
+                    <text class="iso-label" x="214" y="280" text-anchor="middle" data-i18n="deviceCpap">CPAP</text>
                     <text class="iso-watts" x="214" y="292" text-anchor="middle">40 W</text>
                   </g>
-                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" aria-label="Ventilador, 60 W">
+                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaFan" aria-label="Ventilador, 60 W">
                     <circle class="iso-hit" cx="292" cy="258" r="30"/>
                     <ellipse class="iso-top" cx="292" cy="246" rx="22" ry="11"/>
                     <circle class="iso-fan" cx="292" cy="246" r="6"/>
                     <path class="iso-accent" d="M292 246 l11 -5 M292 246 l-10 6 M292 246 l2 10"/>
                     <rect class="iso-left" x="287" y="255" width="10" height="18" rx="2"/>
-                    <text class="iso-label" x="292" y="288" text-anchor="middle">Ventilador</text>
+                    <text class="iso-label" x="292" y="288" text-anchor="middle" data-i18n="deviceFan">Ventilador</text>
                     <text class="iso-watts" x="292" y="300" text-anchor="middle">60 W</text>
                   </g>
-                  <g class="iso-device" data-device="tv" role="button" tabindex="0" aria-pressed="false" aria-label="TV 50 pulgadas, 90 W">
+                  <g class="iso-device" data-device="tv" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="ariaTv" aria-label="TV 50 pulgadas, 90 W">
                     <circle class="iso-hit" cx="430" cy="150" r="34"/>
                     <polygon class="iso-top" points="430,124 474,142 430,160 386,142"/>
                     <polygon class="iso-left" points="386,142 430,160 430,186 386,168"/>
                     <polygon class="iso-right" points="430,160 474,142 474,168 430,186"/>
                     <polygon class="iso-screen" points="396,146 430,160 430,178 396,164"/>
-                    <text class="iso-label" x="430" y="204" text-anchor="middle">TV 50"</text>
+                    <text class="iso-label" x="430" y="204" text-anchor="middle" data-i18n="deviceTv">TV 50"</text>
                     <text class="iso-watts" x="430" y="216" text-anchor="middle">90 W</text>
                   </g>
                   <g class="iso-station" aria-hidden="true">
@@ -304,7 +502,7 @@
             </div>
             <div class="room-devices" id="room-devices"></div>
             <div class="fridge-controls" id="fridge-controls" hidden>
-              <p>Nevera eficiente</p>
+              <p data-i18n="deviceFridge">Nevera eficiente</p>
               <div class="watt-options" data-watt-options="nevera">
                 <button type="button" data-fridge-watts="80" aria-pressed="true">80 W</button>
                 <button type="button" data-fridge-watts="150" aria-pressed="false">150 W</button>
@@ -315,34 +513,34 @@
 
           <aside class="calc-side">
             <div class="live-panel">
-              <h3 class="step-title">Encendido ahora</h3>
+              <h3 class="step-title" data-i18n="liveTitle">Encendido ahora</h3>
               <ul class="live-list" id="live-list"></ul>
-              <p class="live-total"><strong id="total-w">0</strong> <span>W en total</span></p>
+              <p class="live-total"><strong id="total-w">0</strong> <span data-i18n="liveTotal">W en total</span></p>
               <p class="picked" id="picked-list" hidden></p>
             </div>
             <div class="calc-hours">
-              <h3 class="step-title" id="hours-label">¿Por cuántas horas?</h3>
+              <h3 class="step-title" id="hours-label" data-i18n="hoursTitle">¿Por cuántas horas?</h3>
               <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
             </div>
             <div class="result" id="result" aria-live="polite">
-              <p class="result-empty" id="result-empty">Enciende al menos un equipo para ver tu recomendación</p>
+              <p class="result-empty" id="result-empty" data-i18n="resultEmpty">Enciende al menos un equipo para ver tu recomendación</p>
               <div class="result-ready" id="result-ready" hidden>
-                <p class="result-kicker">Te recomendamos</p>
+                <p class="result-kicker" data-i18n="resultKicker">Te recomendamos</p>
                 <h3 id="rec-name">DELTA 3 Max</h3>
                 <p class="rec-hours" id="rec-hours">Te dura unas 8 horas</p>
                 <p class="verdict" id="verdict"></p>
                 <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-                  Cotizar este equipo por WhatsApp
+                  <span data-i18n="calcWa">Cotizar este equipo por WhatsApp</span>
                 </a>
               </div>
               <details class="picks-more">
-                <summary>Ver horas de los 5 modelos</summary>
+                <summary data-i18n="picksMore">Ver horas de los 5 modelos</summary>
                 <p class="rec-meta" id="rec-meta"></p>
                 <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
                 <p class="note" id="fridge-note" hidden></p>
                 <div class="picks" id="picks"></div>
-                <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
+                <p class="fine" data-i18n="hoursFine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
               </details>
             </div>
           </aside>
@@ -350,15 +548,15 @@
       </div>
     </section>
 
-    <section class="trust-bar" id="confianza" aria-label="Estándar Deutschway">
+    <section class="trust-bar" id="confianza" data-i18n-aria="trustAria" aria-label="Estándar Deutschway">
       <div class="wrap trust-grid">
         <article class="trust-item">
           <span class="trust-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6.5v5.2c0 4.4 3 7.5 7.5 8.8 4.5-1.3 7.5-4.4 7.5-8.8V6.5L12 3z"/><path d="m8.8 12 2.1 2.1 4.3-4.4"/></svg>
           </span>
           <div>
-            <h2>Equipos originales</h2>
-            <p>Línea EcoFlow con garantía.</p>
+            <h2 data-i18n="trust1Title">Equipos originales</h2>
+            <p data-i18n="trust1Text">Línea EcoFlow con garantía.</p>
           </div>
         </article>
         <article class="trust-item">
@@ -366,8 +564,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><path d="m8.6 12.2 2.2 2.2 4.6-4.8"/></svg>
           </span>
           <div>
-            <h2>Prueba real</h2>
-            <p>Verificamos cada equipo antes de entregar.</p>
+            <h2 data-i18n="trust2Title">Prueba real</h2>
+            <p data-i18n="trust2Text">Verificamos cada equipo antes de entregar.</p>
           </div>
         </article>
         <article class="trust-item">
@@ -375,8 +573,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 18.5V8.8A2.8 2.8 0 0 1 7.8 6h8.4A2.8 2.8 0 0 1 19 8.8v5.4A2.8 2.8 0 0 1 16.2 17H9.2L5 18.5z"/></svg>
           </span>
           <div>
-            <h2>Asesoría directa</h2>
-            <p>Te calculamos tu consumo real sin venderte de más.</p>
+            <h2 data-i18n="trust3Title">Asesoría directa</h2>
+            <p data-i18n="trust3Text">Te calculamos tu consumo real sin venderte de más.</p>
           </div>
         </article>
         <article class="trust-item">
@@ -384,8 +582,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 15.5V8.8A1.8 1.8 0 0 1 5.3 7h8.2v8.5H3.5z"/><path d="M13.5 10.2h3.4l2.6 3.1v2.2h-6"/><circle cx="7.2" cy="17.2" r="1.6"/><circle cx="16.6" cy="17.2" r="1.6"/></svg>
           </span>
           <div>
-            <h2>Envío asegurado</h2>
-            <p>Entregas y despachos a nivel nacional.</p>
+            <h2 data-i18n="trust4Title">Envío asegurado</h2>
+            <p data-i18n="trust4Text">Entregas y despachos a nivel nacional.</p>
           </div>
         </article>
       </div>
@@ -394,55 +592,55 @@
     <section class="section section-alt" id="productos">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Catálogo</p>
-          <h2>Cinco estaciones, una para cada carga</h2>
-          <p class="lede">Cada ficha muestra batería, salida, panel solar y horas de referencia. Eliges con números, no con promesas.</p>
+          <p class="eyebrow" data-i18n="catalogEyebrow">Catálogo</p>
+          <h2 data-i18n="catalogTitle">Cinco estaciones, una para cada carga</h2>
+          <p class="lede" data-i18n="catalogLede">Cada ficha muestra batería, salida, panel solar y horas de referencia. Eliges con números, no con promesas.</p>
         </header>
         <div class="catalog reveal" id="catalog"></div>
-        <p class="catalog-note">Los precios se confirman al cotizar, junto con el envío a tu ciudad.</p>
+        <p class="catalog-note" data-i18n="catalogNote">Los precios se confirman al cotizar, junto con el envío a tu ciudad.</p>
       </div>
     </section>
 
     <section class="section" id="accesorios">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Accesorios</p>
-          <h2>Completa tu respaldo</h2>
-          <p class="lede">Accesorios útiles y de bajo costo para cargar, proteger y dejar lista tu casa.</p>
+          <p class="eyebrow" data-i18n="addonEyebrow">Accesorios</p>
+          <h2 data-i18n="addonTitle">Completa tu respaldo</h2>
+          <p class="lede" data-i18n="addonLede">Accesorios útiles y de bajo costo para cargar, proteger y dejar lista tu casa.</p>
         </header>
         <div class="addons reveal">
           <article class="addon-card">
             <span class="addon-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="6" width="17" height="12" rx="1.6"/><path d="M3.5 12h17M12 6v12M8 6v12M16 6v12"/></svg>
             </span>
-            <h3>Paneles Solares Portátiles</h3>
+            <h3 data-i18n="addon1Title">Paneles Solares Portátiles</h3>
             <p class="addon-meta">160W / 220W / 400W</p>
-            <p>Carga tu estación con el sol en apagones largos.</p>
-            <a class="btn btn-ghost addon-cta" data-wa data-wa-message="Hola Deutschway, quiero consultar paneles solares portátiles (160W / 220W / 400W) para cargar mi estación.">Consultar</a>
+            <p data-i18n="addon1Text">Carga tu estación con el sol en apagones largos.</p>
+            <a class="btn btn-ghost addon-cta" data-wa data-i18n-wa="waSolar" data-wa-message="Hola Deutschway, quiero consultar paneles solares portátiles (160W / 220W / 400W) para cargar mi estación." data-i18n="consult">Consultar</a>
           </article>
           <article class="addon-card">
             <span class="addon-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4.5" width="12" height="15" rx="2"/><path d="M9 8.5h6M9 12h6M10.5 16.2h3"/></svg>
             </span>
-            <h3>Mini UPS para Router</h3>
-            <p>Mantén el Wi-Fi encendido al instante desde un presupuesto accesible.</p>
-            <a class="btn btn-ghost addon-cta" data-wa data-wa-message="Hola Deutschway, quiero consultar un mini UPS para router.">Consultar</a>
+            <h3 data-i18n="addon2Title">Mini UPS para Router</h3>
+            <p data-i18n="addon2Text">Mantén el Wi-Fi encendido al instante desde un presupuesto accesible.</p>
+            <a class="btn btn-ghost addon-cta" data-wa data-i18n-wa="waUps" data-wa-message="Hola Deutschway, quiero consultar un mini UPS para router." data-i18n="consult">Consultar</a>
           </article>
           <article class="addon-card">
             <span class="addon-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 5 6.8v5.4c0 4.2 2.9 7.2 7 8.3 4.1-1.1 7-4.1 7-8.3V6.8L12 3.5z"/><path d="M12 8.2v4.2M12 15.4h.01"/></svg>
             </span>
-            <h3>Protectores de Voltaje</h3>
-            <p>Cuida tu estación y tus electrodomésticos de bajones y picos.</p>
-            <a class="btn btn-ghost addon-cta" data-wa data-wa-message="Hola Deutschway, quiero consultar protectores de voltaje para mi estación y electrodomésticos.">Consultar</a>
+            <h3 data-i18n="addon3Title">Protectores de Voltaje</h3>
+            <p data-i18n="addon3Text">Cuida tu estación y tus electrodomésticos de bajones y picos.</p>
+            <a class="btn btn-ghost addon-cta" data-wa data-i18n-wa="waProtect" data-wa-message="Hola Deutschway, quiero consultar protectores de voltaje para mi estación y electrodomésticos." data-i18n="consult">Consultar</a>
           </article>
           <article class="addon-card">
             <span class="addon-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 10.5 12 4.5l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-8.5z"/><path d="M9.5 20.5v-6h5v6"/></svg>
             </span>
-            <h3>Combos con Instalación</h3>
-            <p>Asesoría personalizada para dejar tu nevera, internet y luces listos.</p>
-            <a class="btn btn-ghost addon-cta" data-wa data-wa-message="Hola Deutschway, quiero consultar un combo con instalación para dejar listos nevera, internet y luces.">Consultar</a>
+            <h3 data-i18n="addon4Title">Combos con Instalación</h3>
+            <p data-i18n="addon4Text">Asesoría personalizada para dejar tu nevera, internet y luces listos.</p>
+            <a class="btn btn-ghost addon-cta" data-wa data-i18n-wa="waCombo" data-wa-message="Hola Deutschway, quiero consultar un combo con instalación para dejar listos nevera, internet y luces." data-i18n="consult">Consultar</a>
           </article>
         </div>
       </div>
@@ -451,9 +649,9 @@
     <section class="section" id="comparar">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Comparativa técnica</p>
-          <h2>Horas de autonomía y paneles, lado a lado</h2>
-          <p class="lede">Referencias de catálogo a 40 W, 90 W y 150 W, más el panel solar recomendado para cada modelo.</p>
+          <p class="eyebrow" data-i18n="tableEyebrow">Comparativa técnica</p>
+          <h2 data-i18n="tableTitle">Horas de autonomía y paneles, lado a lado</h2>
+          <p class="lede" data-i18n="tableLede">Referencias de catálogo a 40 W, 90 W y 150 W, más el panel solar recomendado para cada modelo.</p>
         </header>
         <div class="table-wrap reveal">
           <table class="compare-table" id="compare-table"></table>
@@ -464,24 +662,24 @@
     <section class="section section-alt" id="como-funciona">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Cómo trabajamos</p>
-          <h2>Tres pasos simples</h2>
+          <p class="eyebrow" data-i18n="stepsEyebrow">Cómo trabajamos</p>
+          <h2 data-i18n="stepsTitle">Tres pasos simples</h2>
         </header>
         <div class="steps">
           <article class="step reveal">
             <p class="step-num">1</p>
-            <h3>Calcula tu consumo</h3>
-            <p>Marca los equipos y las horas. La calculadora te muestra el modelo que cubre esa carga.</p>
+            <h3 data-i18n="step1Title">Calcula tu consumo</h3>
+            <p data-i18n="step1Text">Marca los equipos y las horas. La calculadora te muestra el modelo que cubre esa carga.</p>
           </article>
           <article class="step reveal">
             <p class="step-num">2</p>
-            <h3>Confirma disponibilidad por WhatsApp</h3>
-            <p>Te respondemos con el precio, el stock y el tiempo real de envío a tu ciudad.</p>
+            <h3 data-i18n="step2Title">Confirma disponibilidad por WhatsApp</h3>
+            <p data-i18n="step2Text">Te respondemos con el precio, el stock y el tiempo real de envío a tu ciudad.</p>
           </article>
           <article class="step reveal">
             <p class="step-num">3</p>
-            <h3>Envío asegurado y respaldo</h3>
-            <p>El equipo sale asegurado a toda Venezuela. Si algo no cuadra, hablas directo con nosotros.</p>
+            <h3 data-i18n="step3Title">Envío asegurado y respaldo</h3>
+            <p data-i18n="step3Text">El equipo sale asegurado a toda Venezuela. Si algo no cuadra, hablas directo con nosotros.</p>
           </article>
         </div>
       </div>
@@ -490,45 +688,45 @@
     <section class="section" id="comparativa">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Comparativa rápida</p>
-          <h2>Estación silenciosa Deutschway vs. planta a gasolina</h2>
-          <p class="lede">La planta sigue sirviendo afuera, para una obra o una carga muy grande. Dentro de casa, la estación se queda en la sala.</p>
+          <p class="eyebrow" data-i18n="vsEyebrow">Comparativa rápida</p>
+          <h2 data-i18n="vsTitle">Estación silenciosa Deutschway vs. planta a gasolina</h2>
+          <p class="lede" data-i18n="vsLede">La planta sigue sirviendo afuera, para una obra o una carga muy grande. Dentro de casa, la estación se queda en la sala.</p>
         </header>
         <div class="compare reveal">
           <div class="compare-row compare-head">
             <div></div>
-            <div>Planta a gasolina</div>
-            <div class="col-us">Estación Deutschway</div>
+            <div data-i18n="vsGas">Planta a gasolina</div>
+            <div class="col-us" data-i18n="vsUs">Estación Deutschway</div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Uso dentro de casa</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>No. El humo y el monóxido no pueden quedarse en la sala.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Sí. La pones junto a la nevera, sin humo.</span></div>
+            <p class="compare-label" data-i18n="vsUse">Uso dentro de casa</p>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span data-i18n="vsUseNo">No. El humo y el monóxido no pueden quedarse en la sala.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span data-i18n="vsUseYes">Sí. La pones junto a la nevera, sin humo.</span></div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Ruido</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Fuerte. Se escucha en toda la cuadra.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Silenciosa. Puedes tenerla encendida mientras descansas.</span></div>
+            <p class="compare-label" data-i18n="vsNoise">Ruido</p>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span data-i18n="vsNoiseNo">Fuerte. Se escucha en toda la cuadra.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span data-i18n="vsNoiseYes">Silenciosa. Puedes tenerla encendida mientras descansas.</span></div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Combustible</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Gasolina. Hay que buscarla, guardarla y a veces hacer cola.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Batería. Se recarga con la corriente de la casa o con sol.</span></div>
+            <p class="compare-label" data-i18n="vsFuel">Combustible</p>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span data-i18n="vsFuelNo">Gasolina. Hay que buscarla, guardarla y a veces hacer cola.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span data-i18n="vsFuelYes">Batería. Se recarga con la corriente de la casa o con sol.</span></div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Arranque</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Hay que salir, jalar el cordón y esperar que prenda.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>La dejas lista y responde enseguida, sin salir de casa.</span></div>
+            <p class="compare-label" data-i18n="vsStart">Arranque</p>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span data-i18n="vsStartNo">Hay que salir, jalar el cordón y esperar que prenda.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span data-i18n="vsStartYes">La dejas lista y responde enseguida, sin salir de casa.</span></div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Electrónica sensible</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>La corriente irregular puede dañar el televisor, el router o la laptop.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Onda pura, más segura para tus equipos.</span></div>
+            <p class="compare-label" data-i18n="vsElec">Electrónica sensible</p>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span data-i18n="vsElecNo">La corriente irregular puede dañar el televisor, el router o la laptop.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span data-i18n="vsElecYes">Onda pura, más segura para tus equipos.</span></div>
           </div>
           <div class="compare-row">
-            <p class="compare-label">Mantenimiento</p>
-            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span>Aceite, bujía, filtro y gasolina que se pone mala si la guardas.</span></div>
-            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span>Casi ninguno. La cargas y la usas.</span></div>
+            <p class="compare-label" data-i18n="vsCare">Mantenimiento</p>
+            <div class="compare-cell is-no" data-col="Planta a gasolina"><span class="mark" aria-hidden="true">×</span><span data-i18n="vsCareNo">Aceite, bujía, filtro y gasolina que se pone mala si la guardas.</span></div>
+            <div class="compare-cell is-yes" data-col="Estación Deutschway"><span class="mark" aria-hidden="true">✓</span><span data-i18n="vsCareYes">Casi ninguno. La cargas y la usas.</span></div>
           </div>
         </div>
       </div>
@@ -537,49 +735,49 @@
     <section class="section section-alt" id="pagos">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Compra en Venezuela</p>
-          <h2>Pagos y envíos</h2>
-          <p class="lede">Confirmas el monto por WhatsApp y pagas con el método que ya usas. Enviamos a todo el país con garantía.</p>
+          <p class="eyebrow" data-i18n="payEyebrow">Compra en Venezuela</p>
+          <h2 data-i18n="payTitle">Pagos y envíos</h2>
+          <p class="lede" data-i18n="payLede">Confirmas el monto por WhatsApp y pagas con el método que ya usas. Enviamos a todo el país con garantía.</p>
         </header>
         <div class="duo">
           <article class="info-card reveal">
-            <h3>Envíos con garantía</h3>
-            <p class="lede">El respaldo no se queda en un chat que después no contesta. Hablas con Deutschway de punta a punta.</p>
+            <h3 data-i18n="shipTitle">Envíos con garantía</h3>
+            <p class="lede" data-i18n="shipLede">El respaldo no se queda en un chat que después no contesta. Hablas con Deutschway de punta a punta.</p>
             <ul class="ticks">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Envíos asegurados a toda Venezuela.</span>
+                <span data-i18n="ship1">Envíos asegurados a toda Venezuela.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Te escribimos cuando el equipo sale y cuando está por llegar.</span>
+                <span data-i18n="ship2">Te escribimos cuando el equipo sale y cuando está por llegar.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Antes de pagar te decimos el tiempo real a tu ciudad.</span>
+                <span data-i18n="ship3">Antes de pagar te decimos el tiempo real a tu ciudad.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Si el equipo llega con un problema, lo resolvemos contigo.</span>
+                <span data-i18n="ship4">Si el equipo llega con un problema, lo resolvemos contigo.</span>
               </li>
             </ul>
           </article>
           <article class="info-card reveal">
-            <h3>Paga como te quede más fácil</h3>
-            <p class="lede">Zelle, USDT, efectivo en dólares o pago móvil. Eliges el método al confirmar la cotización.</p>
+            <h3 data-i18n="payHow">Paga como te quede más fácil</h3>
+            <p class="lede" data-i18n="payHowLede">Zelle, USDT, efectivo en dólares o pago móvil. Eliges el método al confirmar la cotización.</p>
             <ul class="pays">
               <li><span class="pay-mark">Z</span> Zelle</li>
               <li><span class="pay-mark">₮</span> USDT</li>
-              <li><span class="pay-mark">$</span> Efectivo USD</li>
-              <li><span class="pay-mark">Bs</span> Pago Móvil</li>
+              <li><span class="pay-mark">$</span> <span data-i18n="payCash">Efectivo USD</span></li>
+              <li><span class="pay-mark">Bs</span> <span data-i18n="payMobile">Pago Móvil</span></li>
             </ul>
           </article>
         </div>
         <aside class="europe-banner reveal" id="europa">
-          <p class="europe-kicker">¿Estás en Europa?</p>
-          <h3>¿Vives en Europa y quieres enviar respaldo a tu familia en Venezuela?</h3>
-          <p>Nosotros coordinamos la entrega directa en Venezuela con foto de comprobación y soporte técnico para tu familia. Escríbenos y te cotizamos en euros o dólares.</p>
-          <a class="btn btn-wa" data-wa data-wa-message="Hola Deutschway, vivo en Europa y quiero coordinar el envío de respaldo a mi familia en Venezuela. ¿Me cotizan en euros o dólares?">Coordinar envío desde Europa</a>
+          <p class="europe-kicker" data-i18n="euKicker">¿Estás en Europa?</p>
+          <h3 data-i18n="euTitle">¿Vives en Europa y quieres enviar respaldo a tu familia en Venezuela?</h3>
+          <p data-i18n="euText">Nosotros coordinamos la entrega directa en Venezuela con foto de comprobación y soporte técnico para tu familia. Escríbenos y te cotizamos en euros o dólares.</p>
+          <a class="btn btn-wa" data-wa data-i18n-wa="waEurope" data-wa-message="Hola Deutschway, vivo en Europa y quiero coordinar el envío de respaldo a mi familia en Venezuela. ¿Me cotizan en euros o dólares?" data-i18n="euCta">Coordinar envío desde Europa</a>
         </aside>
       </div>
     </section>
@@ -587,60 +785,60 @@
     <section class="section" id="preguntas">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="eyebrow">Dudas</p>
-          <h2>Preguntas frecuentes</h2>
-          <p class="lede">Lo técnico, en claro. Si tu caso no está aquí, lo vemos por WhatsApp antes de que pagues.</p>
+          <p class="eyebrow" data-i18n="faqEyebrow">Dudas</p>
+          <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
+          <p class="lede" data-i18n="faqLede">Lo técnico, en claro. Si tu caso no está aquí, lo vemos por WhatsApp antes de que pagues.</p>
         </header>
         <div class="faq reveal">
           <article class="acc is-open">
             <h3>
               <button type="button" id="faq-b1" aria-expanded="true" aria-controls="faq-1">
-                ¿Funciona con la corriente de Venezuela (110-120 V / 60 Hz)?
+                <span data-i18n="faq1q">¿Funciona con la corriente de Venezuela (110-120 V / 60 Hz)?</span>
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-b1">
               <div class="acc-inner">
-                <p>Sí. La salida es de 110–120 V y 60 Hz, la misma corriente de la casa. Conectas el router, la lámpara o la laptop como en un tomacorriente normal.</p>
+                <p data-i18n="faq1a">Sí. La salida es de 110–120 V y 60 Hz, la misma corriente de la casa. Conectas el router, la lámpara o la laptop como en un tomacorriente normal.</p>
               </div>
             </div>
           </article>
           <article class="acc">
             <h3>
               <button type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-2">
-                ¿Cuánto tarda la carga solar?
+                <span data-i18n="faq2q">¿Cuánto tarda la carga solar?</span>
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-b2">
               <div class="acc-inner">
-                <p>Depende del modelo y del panel. Con el panel ideal, la carga aproximada es: RIVER 3 Plus unas 2,5 h, RIVER 3 Max y DELTA 3 Classic unas 3,5 h, DELTA 3 Max unas 6,5 h y DELTA Pro 3 unas 7 h. El sol real, la hora y la sombra cambian ese tiempo. En el catálogo ves el panel ideal y el máximo de cada equipo.</p>
+                <p data-i18n="faq2a">Depende del modelo y del panel. Con el panel ideal, la carga aproximada es: RIVER 3 Plus unas 2,5 h, RIVER 3 Max y DELTA 3 Classic unas 3,5 h, DELTA 3 Max unas 6,5 h y DELTA Pro 3 unas 7 h. El sol real, la hora y la sombra cambian ese tiempo. En el catálogo ves el panel ideal y el máximo de cada equipo.</p>
               </div>
             </div>
           </article>
           <article class="acc">
             <h3>
               <button type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-3">
-                ¿Puedo conectar una nevera o un aire acondicionado?
+                <span data-i18n="faq3q">¿Puedo conectar una nevera o un aire acondicionado?</span>
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-b3">
               <div class="acc-inner">
-                <p>Una nevera eficiente sí, a partir del DELTA 3 Classic. El compresor pide un pico al arrancar, por eso las RIVER no se recomiendan para nevera de 150 W. Un aire acondicionado de pared casi nunca entra: consume más de lo que estas estaciones pueden sostener. Cuéntanos el equipo y te decimos con claridad, antes de que pagues.</p>
+                <p data-i18n="faq3a">Una nevera eficiente sí, a partir del DELTA 3 Classic. El compresor pide un pico al arrancar, por eso las RIVER no se recomiendan para nevera de 150 W. Un aire acondicionado de pared casi nunca entra: consume más de lo que estas estaciones pueden sostener. Cuéntanos el equipo y te decimos con claridad, antes de que pagues.</p>
               </div>
             </div>
           </article>
           <article class="acc">
             <h3>
               <button type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-4">
-                ¿Hacen envíos y dan garantía?
+                <span data-i18n="faq4q">¿Hacen envíos y dan garantía?</span>
                 <span class="chevron" aria-hidden="true"></span>
               </button>
             </h3>
             <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-b4">
               <div class="acc-inner">
-                <p>Sí. Enviamos a toda Venezuela, con el equipo asegurado. En las ciudades principales el envío suele tardar de 24 a 72 horas hábiles. Si estás más lejos, te pasamos el tiempo y el costo antes de cerrar la compra. La garantía la atiendes directo con nosotros.</p>
+                <p data-i18n="faq4a">Sí. Enviamos a toda Venezuela, con el equipo asegurado. En las ciudades principales el envío suele tardar de 24 a 72 horas hábiles. Si estás más lejos, te pasamos el tiempo y el costo antes de cerrar la compra. La garantía la atiendes directo con nosotros.</p>
               </div>
             </div>
           </article>
@@ -652,12 +850,12 @@
       <div class="wrap">
         <section class="cta reveal" aria-labelledby="cierre">
           <div class="cta-inner">
-            <p class="eyebrow">Siguiente paso</p>
-            <h2 id="cierre">Confirma el modelo que te recomendó la calculadora</h2>
-            <p class="lede">Escríbenos por WhatsApp. Te confirmamos disponibilidad, precio con envío y el tiempo de entrega a tu ciudad.</p>
+            <p class="eyebrow" data-i18n="ctaEyebrow">Siguiente paso</p>
+            <h2 id="cierre" data-i18n="ctaTitle">Confirma el modelo que te recomendó la calculadora</h2>
+            <p class="lede" data-i18n="ctaLede">Escríbenos por WhatsApp. Te confirmamos disponibilidad, precio con envío y el tiempo de entrega a tu ciudad.</p>
             <a class="btn btn-wa" data-wa>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-              Escribir por WhatsApp
+              <span data-i18n="ctaWa">Escribir por WhatsApp</span>
             </a>
           </div>
         </section>
@@ -679,31 +877,31 @@
             </svg>
             Deutschway
           </a>
-          <p class="tagline">Energía inteligente</p>
-          <p class="brand-note">Estaciones de respaldo para casas y negocios en Venezuela. Cálculo claro, compra con respaldo.</p>
+          <p class="tagline" data-i18n="footerTag">Energía inteligente</p>
+          <p class="brand-note" data-i18n="footerNote">Estaciones de respaldo para casas y negocios en Venezuela. Cálculo claro, compra con respaldo.</p>
         </div>
         <div>
-          <h3>Contacto</h3>
-          <p>WhatsApp: <a id="footer-number" data-wa>+58XXXXXXXXXX</a></p>
-          <p>Correo: <a href="mailto:hola@deutschway.com">hola@deutschway.com</a></p>
-          <p>Venezuela</p>
+          <h3 data-i18n="footerContact">Contacto</h3>
+          <p><span data-i18n="footerWa">WhatsApp:</span> <a id="footer-number" data-wa>+58XXXXXXXXXX</a></p>
+          <p><span data-i18n="footerMail">Correo:</span> <a href="mailto:hola@deutschway.com">hola@deutschway.com</a></p>
+          <p data-i18n="footerCountry">Venezuela</p>
         </div>
         <div>
-          <h3>Horario</h3>
-          <p>Lunes a sábado</p>
+          <h3 data-i18n="footerHours">Horario</h3>
+          <p data-i18n="footerDays">Lunes a sábado</p>
           <p>8:00 am – 6:00 pm</p>
         </div>
       </div>
-      <p class="legal">© 2026 Deutschway. Todos los derechos reservados.</p>
+      <p class="legal" data-i18n="footerLegal">© 2026 Deutschway. Todos los derechos reservados.</p>
     </div>
   </footer>
 
-  <a class="wa-float" data-wa aria-label="Escribir por WhatsApp">
+  <a class="wa-float" data-wa data-i18n-aria="waFloat" aria-label="Escribir por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
   </a>
 
   <noscript>
-    <p class="noscript">Para ver el catálogo y la calculadora, activa JavaScript en el navegador.</p>
+    <p class="noscript" data-i18n="noscript">Para ver el catálogo y la calculadora, activa JavaScript en el navegador.</p>
   </noscript>
 
   <script src="js/config.js"></script>

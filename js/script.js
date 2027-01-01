@@ -3,6 +3,14 @@
 
 let selectedHours = DEFAULT_HOURS;
 let fridgeWatts = 80;
+let selectedRoom = "sala";
+
+const ROOMS = [
+  { id: "sala", label: "Sala", devices: ["tv", "router", "ventilador", "luces"] },
+  { id: "oficina", label: "Oficina", devices: ["laptop", "pc", "router", "luces"] },
+  { id: "cocina", label: "Cocina", devices: ["nevera", "luces", "ventilador"] },
+  { id: "cuarto", label: "Cuarto", devices: ["cpap", "ventilador", "tv", "luces"] },
+];
 
 function waUrl(message) {
   const text = message || DEFAULT_MESSAGE;
@@ -240,20 +248,53 @@ function selectedAppliances() {
     .map((item) => ({ ...item, watts: applianceWatts(item) }));
 }
 
-function renderCalculator() {
-  const presets = document.querySelector("#presets");
-  const devices = document.querySelector("#devices");
-  const hours = document.querySelector("#hours");
-  if (!presets || !devices || !hours) return;
+function applianceLabelWatts(item, on) {
+  if (item.id === "nevera") return on ? `${fridgeWatts} W` : "80 / 150 W";
+  return `${item.watts} W`;
+}
 
-  PRESETS.forEach((preset) => {
+function renderRoomDevices() {
+  const list = document.querySelector("#room-devices");
+  const room = ROOMS.find((item) => item.id === selectedRoom);
+  if (!list || !room) return;
+
+  list.replaceChildren();
+  room.devices.forEach((id) => {
+    const item = APPLIANCES.find((entry) => entry.id === id);
+    if (!item) return;
+    const input = document.querySelector(`#devices input[value="${id}"]`);
+    const on = Boolean(input?.checked);
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "chip";
-    button.dataset.preset = preset.id;
-    button.textContent = preset.label;
-    presets.append(button);
+    button.className = `room-device${on ? " is-on" : ""}`;
+    button.dataset.device = id;
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    const name = document.createElement("span");
+    name.textContent = item.name;
+    const watts = document.createElement("span");
+    watts.textContent = applianceLabelWatts(item, on);
+    button.append(name, watts);
+    list.append(button);
   });
+}
+
+function setRoom(roomId) {
+  selectedRoom = roomId;
+  document.querySelectorAll("#room-tabs [data-room]").forEach((button) => {
+    button.setAttribute("aria-selected", button.dataset.room === roomId ? "true" : "false");
+  });
+  document.querySelectorAll(".room-scene").forEach((scene) => {
+    scene.classList.toggle("is-active", scene.dataset.room === roomId);
+  });
+  const fridgeControls = document.querySelector("#fridge-controls");
+  if (fridgeControls) fridgeControls.hidden = roomId !== "cocina";
+  renderRoomDevices();
+}
+
+function renderCalculator() {
+  const devices = document.querySelector("#devices");
+  const hours = document.querySelector("#hours");
+  if (!devices || !hours) return;
 
   APPLIANCES.forEach((item) => {
     const wrap = document.createElement("div");
@@ -282,22 +323,6 @@ function renderCalculator() {
     label.append(input, box, name, watts);
     wrap.append(label);
 
-    if (item.wattsOptions) {
-      wrap.classList.add("device-wrap-fridge");
-      const options = document.createElement("div");
-      options.className = "watt-options";
-      options.dataset.wattOptions = item.id;
-      item.wattsOptions.forEach((value) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.fridgeWatts = String(value);
-        button.textContent = `${value} W`;
-        button.setAttribute("aria-pressed", value === fridgeWatts ? "true" : "false");
-        options.append(button);
-      });
-      wrap.append(options);
-    }
-
     devices.append(wrap);
   });
 
@@ -310,24 +335,46 @@ function renderCalculator() {
     hours.append(button);
   });
 
-  presets.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-preset]");
-    if (!button) return;
-    const preset = PRESETS.find((item) => item.id === button.dataset.preset);
-    const ids = new Set(preset.devices);
-    devices.querySelectorAll("input").forEach((input) => {
-      input.checked = ids.has(input.value);
-    });
-    updateCalculator();
-  });
-
   devices.addEventListener("change", updateCalculator);
 
-  devices.addEventListener("click", (event) => {
+  const house = document.querySelector("#house");
+  const fridgeControls = document.querySelector("#fridge-controls");
+  const roomTabs = document.querySelector("#room-tabs");
+  const roomDevices = document.querySelector("#room-devices");
+
+  const toggleDevice = (id) => {
+    const input = devices.querySelector(`input[value="${id}"]`);
+    if (!input) return;
+    input.checked = !input.checked;
+    updateCalculator();
+  };
+
+  house?.querySelectorAll("[data-device]").forEach((node) => {
+    node.addEventListener("click", () => toggleDevice(node.dataset.device));
+    node.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      toggleDevice(node.dataset.device);
+    });
+  });
+
+  roomTabs?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-room]");
+    if (!button) return;
+    setRoom(button.dataset.room);
+  });
+
+  roomDevices?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-device]");
+    if (!button) return;
+    toggleDevice(button.dataset.device);
+  });
+
+  fridgeControls?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-fridge-watts]");
     if (!button) return;
     fridgeWatts = Number(button.dataset.fridgeWatts);
-    devices.querySelectorAll("[data-fridge-watts]").forEach((item) => {
+    fridgeControls.querySelectorAll("[data-fridge-watts]").forEach((item) => {
       item.setAttribute("aria-pressed", item === button ? "true" : "false");
     });
     const nevera = devices.querySelector('input[value="nevera"]');
@@ -345,6 +392,7 @@ function renderCalculator() {
     updateCalculator();
   });
 
+  setRoom(selectedRoom);
   updateCalculator();
 }
 
@@ -366,6 +414,48 @@ function updateCalculator() {
   if (fridgeWattsLabel) {
     fridgeWattsLabel.textContent = fridgeOn ? `${fridgeWatts} W` : "80 / 150 W";
   }
+
+  document.querySelectorAll(".house-watts").forEach((node) => {
+    node.textContent = `${totalW} W`;
+  });
+
+  document.querySelectorAll("[data-house-watts='nevera']").forEach((node) => {
+    node.textContent = fridgeOn ? `${fridgeWatts} W` : "80 / 150 W";
+  });
+
+  document.querySelectorAll("#devices input").forEach((input) => {
+    const on = input.checked;
+    document.querySelectorAll(`[data-device="${input.value}"]`).forEach((node) => {
+      node.classList.toggle("is-on", on);
+      node.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll(`[data-cable="${input.value}"]`).forEach((node) => {
+      node.classList.toggle("is-on", on);
+    });
+  });
+
+  const liveList = document.querySelector("#live-list");
+  if (liveList) {
+    liveList.replaceChildren();
+    if (!chosen.length) {
+      const empty = document.createElement("li");
+      empty.className = "is-empty";
+      empty.textContent = "Ningún equipo encendido";
+      liveList.append(empty);
+    } else {
+      chosen.forEach((item) => {
+        const row = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = item.name;
+        const watts = document.createElement("span");
+        watts.textContent = `${item.watts} W`;
+        row.append(name, watts);
+        liveList.append(row);
+      });
+    }
+  }
+
+  renderRoomDevices();
 
   const ranked = PRODUCTS.map((product) => {
     const hours = runtimeHours(product, totalW);
@@ -514,13 +604,6 @@ function updateCalculator() {
     fridge.hidden = !fridgeOn;
     fridge.textContent = fridgeOn ? FRIDGE_NOTE : "";
   }
-
-  document.querySelectorAll("#presets .chip").forEach((button) => {
-    const preset = PRESETS.find((item) => item.id === button.dataset.preset);
-    const ids = chosen.map((item) => item.id).sort().join(",");
-    const presetIds = [...preset.devices].sort().join(",");
-    button.classList.toggle("is-on", ids === presetIds && ids !== "");
-  });
 
   const lines = [
     "Hola Deutschway, armé este cálculo en la página:",

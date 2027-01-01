@@ -58,46 +58,293 @@
         <header class="section-head calc-intro">
           <p class="eyebrow">Calculadora</p>
           <h2>¿Qué estación necesitas?</h2>
-          <p class="lede">Marca lo que quieres usar y te decimos qué estación te conviene.</p>
-          <div class="quick-picks">
-            <p class="quick-label">O elige una combinación rápida:</p>
-            <div class="presets" id="presets"></div>
-          </div>
+          <p class="lede">Elige una habitación, enciende los equipos y te recomendamos el modelo.</p>
         </header>
 
         <div class="calc-shell">
-          <div class="calc-devices">
-            <h3 class="step-title" id="devices-label">1. ¿Qué quieres mantener encendido?</h3>
-            <div class="devices" id="devices"></div>
-          </div>
-
-          <div class="calc-hours">
-            <h3 class="step-title" id="hours-label">2. ¿Por cuántas horas?</h3>
-            <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
-          </div>
-
-          <aside class="result" id="result" aria-live="polite">
-            <p class="result-empty" id="result-empty">Toca arriba al menos un equipo para ver tu recomendación</p>
-            <div class="result-ready" id="result-ready" hidden>
-              <p class="result-kicker">Te recomendamos</p>
-              <h3 id="rec-name">DELTA 3 Max</h3>
-              <p class="rec-hours" id="rec-hours">Te dura unas 8 horas</p>
-              <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-                Pedir esta estación por WhatsApp
-              </a>
+          <div class="calc-stage">
+            <div class="room-tabs" id="room-tabs" role="tablist" aria-label="Habitaciones de la casa">
+              <button type="button" role="tab" id="tab-sala" data-room="sala" aria-selected="true" aria-controls="house">Sala</button>
+              <button type="button" role="tab" id="tab-oficina" data-room="oficina" aria-selected="false" aria-controls="house">Oficina</button>
+              <button type="button" role="tab" id="tab-cocina" data-room="cocina" aria-selected="false" aria-controls="house">Cocina</button>
+              <button type="button" role="tab" id="tab-cuarto" data-room="cuarto" aria-selected="false" aria-controls="house">Cuarto</button>
             </div>
-            <details class="picks-more">
-              <summary>Ver horas de los 5 modelos</summary>
-              <p class="rec-meta" id="rec-meta"></p>
-              <p class="picked" id="picked-list"></p>
-              <p class="result-watts"><strong id="total-w">0</strong> <span>W en total</span></p>
-              <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
-              <p class="verdict" id="verdict"></p>
-              <p class="note" id="fridge-note" hidden></p>
-              <div class="picks" id="picks"></div>
-              <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
-            </details>
+            <p class="house-hint" id="devices-label">Toca un equipo o usa la lista de abajo. Lo que marques se suma aunque cambies de habitación.</p>
+            <div class="house-scroll">
+              <svg class="house-svg" id="house" viewBox="0 0 640 360" role="group" aria-labelledby="devices-label">
+                <defs>
+                  <filter id="iso-glow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                  <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F8FAFC"/>
+                    <stop offset="100%" stop-color="#E2E8F0"/>
+                  </linearGradient>
+                  <linearGradient id="screen-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#064E3B"/>
+                    <stop offset="100%" stop-color="#0F172A"/>
+                  </linearGradient>
+                </defs>
+
+                <g class="room-scene is-active" data-room="sala">
+                  <polygon points="320,78 590,198 320,318 50,198" fill="url(#floor-grad)" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="50,198 320,78 320,36 50,156" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="320,78 590,198 590,156 320,36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="392,214 468,248 392,282 316,248" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.4"/>
+                  <g class="cables" fill="none" stroke-linecap="round">
+                    <path class="cable" data-cable="luces" d="M320 62 C250 90 180 130 128 168"/>
+                    <path class="cable" data-cable="router" d="M230 132 C200 150 160 168 128 176"/>
+                    <path class="cable" data-cable="tv" d="M498 168 C400 176 250 186 148 198"/>
+                    <path class="cable" data-cable="ventilador" d="M248 248 C210 236 170 220 136 206"/>
+                  </g>
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                    <circle class="iso-hit" cx="320" cy="58" r="28"/>
+                    <circle class="iso-bulb" cx="300" cy="58" r="8"/>
+                    <circle class="iso-bulb" cx="320" cy="52" r="9"/>
+                    <circle class="iso-bulb" cx="340" cy="58" r="8"/>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
+                  </g>
+                  <g class="iso-device" data-device="router" role="button" tabindex="0" aria-pressed="false" aria-label="Router + módem, 15 W">
+                    <circle class="iso-hit" cx="230" cy="128" r="32"/>
+                    <polygon class="iso-top" points="230,112 258,124 230,136 202,124"/>
+                    <polygon class="iso-left" points="202,124 230,136 230,152 202,140"/>
+                    <polygon class="iso-right" points="230,136 258,124 258,140 230,152"/>
+                    <path class="iso-accent" d="M220 114 v-12 M230 111 v-14 M240 114 v-12"/>
+                    <text class="iso-label" x="230" y="170" text-anchor="middle">Router + módem</text>
+                    <text class="iso-watts" x="230" y="182" text-anchor="middle">15 W</text>
+                  </g>
+                  <g class="iso-device" data-device="tv" role="button" tabindex="0" aria-pressed="false" aria-label="TV 50 pulgadas, 90 W">
+                    <circle class="iso-hit" cx="498" cy="156" r="36"/>
+                    <polygon class="iso-top" points="498,128 546,148 498,168 450,148"/>
+                    <polygon class="iso-left" points="450,148 498,168 498,196 450,176"/>
+                    <polygon class="iso-right" points="498,168 546,148 546,176 498,196"/>
+                    <polygon class="iso-screen" points="462,152 498,168 498,188 462,172"/>
+                    <text class="iso-label" x="498" y="214" text-anchor="middle">TV 50"</text>
+                    <text class="iso-watts" x="498" y="226" text-anchor="middle">90 W</text>
+                  </g>
+                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" aria-label="Ventilador, 60 W">
+                    <circle class="iso-hit" cx="248" cy="246" r="32"/>
+                    <ellipse class="iso-top" cx="248" cy="232" rx="24" ry="12"/>
+                    <circle class="iso-fan" cx="248" cy="232" r="7"/>
+                    <path class="iso-accent" d="M248 232 l12 -6 M248 232 l-11 7 M248 232 l3 11"/>
+                    <rect class="iso-left" x="242" y="242" width="12" height="20" rx="2"/>
+                    <text class="iso-label" x="248" y="278" text-anchor="middle">Ventilador</text>
+                    <text class="iso-watts" x="248" y="290" text-anchor="middle">60 W</text>
+                  </g>
+                  <g class="iso-station" aria-hidden="true">
+                    <polygon points="118,168 162,188 118,208 74,188" fill="#0F172A"/>
+                    <polygon points="74,188 118,208 118,248 74,228" fill="#111827"/>
+                    <polygon points="118,208 162,188 162,228 118,248" fill="#1E293B"/>
+                    <rect x="90" y="196" width="56" height="28" rx="6" fill="url(#screen-grad)"/>
+                    <text class="house-watts" x="118" y="215" text-anchor="middle">0 W</text>
+                    <text class="iso-station-name" x="118" y="264" text-anchor="middle">EcoFlow</text>
+                  </g>
+                </g>
+
+                <g class="room-scene" data-room="oficina">
+                  <polygon points="320,78 590,198 320,318 50,198" fill="url(#floor-grad)" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="50,198 320,78 320,36 50,156" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="320,78 590,198 590,156 320,36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="214,214 338,268 250,306 126,252" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+                  <g class="cables" fill="none" stroke-linecap="round">
+                    <path class="cable" data-cable="luces" d="M320 62 C390 92 470 132 528 168"/>
+                    <path class="cable" data-cable="laptop" d="M214 236 C300 220 410 206 516 196"/>
+                    <path class="cable" data-cable="pc" d="M318 214 C390 206 460 200 520 196"/>
+                    <path class="cable" data-cable="router" d="M268 168 C340 168 430 176 520 188"/>
+                  </g>
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                    <circle class="iso-hit" cx="320" cy="58" r="28"/>
+                    <circle class="iso-bulb" cx="300" cy="58" r="8"/>
+                    <circle class="iso-bulb" cx="320" cy="52" r="9"/>
+                    <circle class="iso-bulb" cx="340" cy="58" r="8"/>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
+                  </g>
+                  <g class="iso-device" data-device="laptop" role="button" tabindex="0" aria-pressed="false" aria-label="Laptop, 50 W">
+                    <circle class="iso-hit" cx="214" cy="236" r="32"/>
+                    <polygon class="iso-top" points="214,220 248,234 214,248 180,234"/>
+                    <polygon class="iso-screen" points="188,210 214,222 214,238 188,226"/>
+                    <text class="iso-label" x="214" y="266" text-anchor="middle">Laptop</text>
+                    <text class="iso-watts" x="214" y="278" text-anchor="middle">50 W</text>
+                  </g>
+                  <g class="iso-device" data-device="pc" role="button" tabindex="0" aria-pressed="false" aria-label="PC de escritorio, 150 W">
+                    <circle class="iso-hit" cx="318" cy="214" r="34"/>
+                    <polygon class="iso-top" points="300,190 324,200 300,210 276,200"/>
+                    <polygon class="iso-left" points="276,200 300,210 300,238 276,228"/>
+                    <polygon class="iso-right" points="300,210 324,200 324,228 300,238"/>
+                    <polygon class="iso-screen" points="328,192 360,206 360,228 328,214"/>
+                    <text class="iso-label" x="318" y="256" text-anchor="middle">PC de escritorio</text>
+                    <text class="iso-watts" x="318" y="268" text-anchor="middle">150 W</text>
+                  </g>
+                  <g class="iso-device" data-device="router" role="button" tabindex="0" aria-pressed="false" aria-label="Router + módem, 15 W">
+                    <circle class="iso-hit" cx="268" cy="164" r="30"/>
+                    <polygon class="iso-top" points="268,150 292,160 268,170 244,160"/>
+                    <polygon class="iso-left" points="244,160 268,170 268,184 244,174"/>
+                    <polygon class="iso-right" points="268,170 292,160 292,174 268,184"/>
+                    <path class="iso-accent" d="M260 151 v-10 M268 148 v-12 M276 151 v-10"/>
+                    <text class="iso-label" x="268" y="200" text-anchor="middle">Router + módem</text>
+                    <text class="iso-watts" x="268" y="212" text-anchor="middle">15 W</text>
+                  </g>
+                  <g class="iso-station" aria-hidden="true">
+                    <polygon points="528,168 572,188 528,208 484,188" fill="#0F172A"/>
+                    <polygon points="484,188 528,208 528,248 484,228" fill="#111827"/>
+                    <polygon points="528,208 572,188 572,228 528,248" fill="#1E293B"/>
+                    <rect x="500" y="196" width="56" height="28" rx="6" fill="url(#screen-grad)"/>
+                    <text class="house-watts" x="528" y="215" text-anchor="middle">0 W</text>
+                    <text class="iso-station-name" x="528" y="264" text-anchor="middle">EcoFlow</text>
+                  </g>
+                </g>
+
+                <g class="room-scene" data-room="cocina">
+                  <polygon points="320,78 590,198 320,318 50,198" fill="url(#floor-grad)" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="50,198 320,78 320,36 50,156" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="320,78 590,198 590,156 320,36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="250,214 430,292 360,322 180,244" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+                  <g class="cables" fill="none" stroke-linecap="round">
+                    <path class="cable" data-cable="luces" d="M320 62 C250 92 180 132 128 168"/>
+                    <path class="cable" data-cable="nevera" d="M268 214 C220 204 170 194 128 188"/>
+                    <path class="cable" data-cable="ventilador" d="M372 248 C300 230 210 210 132 200"/>
+                  </g>
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                    <circle class="iso-hit" cx="320" cy="58" r="28"/>
+                    <circle class="iso-bulb" cx="300" cy="58" r="8"/>
+                    <circle class="iso-bulb" cx="320" cy="52" r="9"/>
+                    <circle class="iso-bulb" cx="340" cy="58" r="8"/>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
+                  </g>
+                  <g class="iso-device" data-device="nevera" role="button" tabindex="0" aria-pressed="false" aria-label="Nevera eficiente, 80 o 150 W">
+                    <circle class="iso-hit" cx="268" cy="214" r="36"/>
+                    <polygon class="iso-top" points="268,168 304,184 268,200 232,184"/>
+                    <polygon class="iso-left" points="232,184 268,200 268,248 232,232"/>
+                    <polygon class="iso-right" points="268,200 304,184 304,232 268,248"/>
+                    <path class="iso-accent" d="M268 200 v48"/>
+                    <text class="iso-label" x="268" y="268" text-anchor="middle">Nevera eficiente</text>
+                    <text class="iso-watts" data-house-watts="nevera" x="268" y="280" text-anchor="middle">80 / 150 W</text>
+                  </g>
+                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" aria-label="Ventilador, 60 W">
+                    <circle class="iso-hit" cx="372" cy="246" r="32"/>
+                    <ellipse class="iso-top" cx="372" cy="232" rx="24" ry="12"/>
+                    <circle class="iso-fan" cx="372" cy="232" r="7"/>
+                    <path class="iso-accent" d="M372 232 l12 -6 M372 232 l-11 7 M372 232 l3 11"/>
+                    <rect class="iso-left" x="366" y="242" width="12" height="20" rx="2"/>
+                    <text class="iso-label" x="372" y="278" text-anchor="middle">Ventilador</text>
+                    <text class="iso-watts" x="372" y="290" text-anchor="middle">60 W</text>
+                  </g>
+                  <g class="iso-station" aria-hidden="true">
+                    <polygon points="118,168 162,188 118,208 74,188" fill="#0F172A"/>
+                    <polygon points="74,188 118,208 118,248 74,228" fill="#111827"/>
+                    <polygon points="118,208 162,188 162,228 118,248" fill="#1E293B"/>
+                    <rect x="90" y="196" width="56" height="28" rx="6" fill="url(#screen-grad)"/>
+                    <text class="house-watts" x="118" y="215" text-anchor="middle">0 W</text>
+                    <text class="iso-station-name" x="118" y="264" text-anchor="middle">EcoFlow</text>
+                  </g>
+                </g>
+
+                <g class="room-scene" data-room="cuarto">
+                  <polygon points="320,78 590,198 320,318 50,198" fill="url(#floor-grad)" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="50,198 320,78 320,36 50,156" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="320,78 590,198 590,156 320,36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="2"/>
+                  <polygon points="250,230 360,278 292,308 182,260" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.4"/>
+                  <g class="cables" fill="none" stroke-linecap="round">
+                    <path class="cable" data-cable="luces" d="M320 62 C390 92 470 132 528 168"/>
+                    <path class="cable" data-cable="cpap" d="M214 236 C300 220 410 206 516 196"/>
+                    <path class="cable" data-cable="ventilador" d="M292 262 C360 236 450 214 520 200"/>
+                    <path class="cable" data-cable="tv" d="M430 156 C470 164 500 176 524 188"/>
+                  </g>
+                  <g class="iso-device" data-device="luces" role="button" tabindex="0" aria-pressed="false" aria-label="3 Bombillos LED, 27 W">
+                    <circle class="iso-hit" cx="320" cy="58" r="28"/>
+                    <circle class="iso-bulb" cx="300" cy="58" r="8"/>
+                    <circle class="iso-bulb" cx="320" cy="52" r="9"/>
+                    <circle class="iso-bulb" cx="340" cy="58" r="8"/>
+                    <text class="iso-label" x="320" y="86" text-anchor="middle">3 Bombillos LED</text>
+                    <text class="iso-watts" x="320" y="98" text-anchor="middle">27 W</text>
+                  </g>
+                  <g class="iso-device" data-device="cpap" role="button" tabindex="0" aria-pressed="false" aria-label="CPAP, 40 W">
+                    <circle class="iso-hit" cx="214" cy="236" r="32"/>
+                    <polygon class="iso-top" points="214,214 244,228 214,242 184,228"/>
+                    <polygon class="iso-left" points="184,228 214,242 214,262 184,248"/>
+                    <polygon class="iso-right" points="214,242 244,228 244,248 214,262"/>
+                    <text class="iso-label" x="214" y="280" text-anchor="middle">CPAP</text>
+                    <text class="iso-watts" x="214" y="292" text-anchor="middle">40 W</text>
+                  </g>
+                  <g class="iso-device" data-device="ventilador" role="button" tabindex="0" aria-pressed="false" aria-label="Ventilador, 60 W">
+                    <circle class="iso-hit" cx="292" cy="258" r="30"/>
+                    <ellipse class="iso-top" cx="292" cy="246" rx="22" ry="11"/>
+                    <circle class="iso-fan" cx="292" cy="246" r="6"/>
+                    <path class="iso-accent" d="M292 246 l11 -5 M292 246 l-10 6 M292 246 l2 10"/>
+                    <rect class="iso-left" x="287" y="255" width="10" height="18" rx="2"/>
+                    <text class="iso-label" x="292" y="288" text-anchor="middle">Ventilador</text>
+                    <text class="iso-watts" x="292" y="300" text-anchor="middle">60 W</text>
+                  </g>
+                  <g class="iso-device" data-device="tv" role="button" tabindex="0" aria-pressed="false" aria-label="TV 50 pulgadas, 90 W">
+                    <circle class="iso-hit" cx="430" cy="150" r="34"/>
+                    <polygon class="iso-top" points="430,124 474,142 430,160 386,142"/>
+                    <polygon class="iso-left" points="386,142 430,160 430,186 386,168"/>
+                    <polygon class="iso-right" points="430,160 474,142 474,168 430,186"/>
+                    <polygon class="iso-screen" points="396,146 430,160 430,178 396,164"/>
+                    <text class="iso-label" x="430" y="204" text-anchor="middle">TV 50"</text>
+                    <text class="iso-watts" x="430" y="216" text-anchor="middle">90 W</text>
+                  </g>
+                  <g class="iso-station" aria-hidden="true">
+                    <polygon points="528,168 572,188 528,208 484,188" fill="#0F172A"/>
+                    <polygon points="484,188 528,208 528,248 484,228" fill="#111827"/>
+                    <polygon points="528,208 572,188 572,228 528,248" fill="#1E293B"/>
+                    <rect x="500" y="196" width="56" height="28" rx="6" fill="url(#screen-grad)"/>
+                    <text class="house-watts" x="528" y="215" text-anchor="middle">0 W</text>
+                    <text class="iso-station-name" x="528" y="264" text-anchor="middle">EcoFlow</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="room-devices" id="room-devices"></div>
+            <div class="fridge-controls" id="fridge-controls" hidden>
+              <p>Nevera eficiente</p>
+              <div class="watt-options" data-watt-options="nevera">
+                <button type="button" data-fridge-watts="80" aria-pressed="true">80 W</button>
+                <button type="button" data-fridge-watts="150" aria-pressed="false">150 W</button>
+              </div>
+            </div>
+            <div class="devices" id="devices" hidden></div>
+          </div>
+
+          <aside class="calc-side">
+            <div class="live-panel">
+              <h3 class="step-title">Encendido ahora</h3>
+              <ul class="live-list" id="live-list"></ul>
+              <p class="live-total"><strong id="total-w">0</strong> <span>W en total</span></p>
+              <p class="picked" id="picked-list" hidden></p>
+            </div>
+            <div class="calc-hours">
+              <h3 class="step-title" id="hours-label">¿Por cuántas horas?</h3>
+              <div class="hours" id="hours" role="group" aria-labelledby="hours-label"></div>
+            </div>
+            <div class="result" id="result" aria-live="polite">
+              <p class="result-empty" id="result-empty">Enciende al menos un equipo para ver tu recomendación</p>
+              <div class="result-ready" id="result-ready" hidden>
+                <p class="result-kicker">Te recomendamos</p>
+                <h3 id="rec-name">DELTA 3 Max</h3>
+                <p class="rec-hours" id="rec-hours">Te dura unas 8 horas</p>
+                <p class="verdict" id="verdict"></p>
+                <a class="btn btn-wa is-disabled" id="calc-wa" aria-disabled="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
+                  Cotizar este equipo por WhatsApp
+                </a>
+              </div>
+              <details class="picks-more">
+                <summary>Ver horas de los 5 modelos</summary>
+                <p class="rec-meta" id="rec-meta"></p>
+                <div class="meter" aria-hidden="true"><span id="load-bar"></span></div>
+                <p class="note" id="fridge-note" hidden></p>
+                <div class="picks" id="picks"></div>
+                <p class="fine">Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.</p>
+              </details>
+            </div>
           </aside>
         </div>
       </div>

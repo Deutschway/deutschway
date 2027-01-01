@@ -20,10 +20,26 @@
     try {
       if (!localStorage.getItem("dw_intro_seen")) document.documentElement.classList.add("dw-intro-boot");
       const saved = localStorage.getItem("dw_lang");
-      const langs = [...(navigator.languages || []), navigator.language].filter(Boolean);
-      const russian = langs.some((item) => String(item).toLowerCase().startsWith("ru"));
-      const lang = saved === "ru" || saved === "es" ? saved : russian ? "ru" : "es";
-      document.documentElement.lang = lang;
+      const supported = ["es", "ru", "uk", "en", "pt", "de"];
+      const mapLang = (value) => {
+        const code = String(value || "").toLowerCase();
+        if (code === "uk" || code.startsWith("uk-")) return "uk";
+        if (code === "ru" || code.startsWith("ru-")) return "ru";
+        if (code === "en" || code.startsWith("en-")) return "en";
+        if (code === "pt" || code.startsWith("pt-")) return "pt";
+        if (code === "de" || code.startsWith("de-")) return "de";
+        if (code === "es" || code.startsWith("es-")) return "es";
+        return null;
+      };
+      let lang = supported.includes(saved) ? saved : null;
+      if (!lang) {
+        const langs = [...(navigator.languages || []), navigator.language].filter(Boolean);
+        for (const item of langs) {
+          lang = mapLang(item);
+          if (lang) break;
+        }
+      }
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : lang || "es";
     } catch (e) {}
   </script>
 </head>
@@ -234,14 +250,24 @@
           <a href="#preguntas" data-i18n="navFaq">Preguntas</a>
         </nav>
         <button class="nav-story" id="intro-replay" type="button" data-i18n="navStory">▶ Esto somos</button>
-        <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Idioma">
-          <button type="button" data-lang="es" aria-pressed="true">ES</button>
-          <span aria-hidden="true">|</span>
-          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <div class="lang-switch">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="lang-menu" data-i18n-aria="langAria" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span class="lang-code" id="lang-code">ES</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li role="none"><button type="button" role="option" data-lang="es" aria-selected="true">ES — Español</button></li>
+            <li role="none"><button type="button" role="option" data-lang="ru" aria-selected="false">RU — Русский</button></li>
+            <li role="none"><button type="button" role="option" data-lang="uk" aria-selected="false">UK — Українська</button></li>
+            <li role="none"><button type="button" role="option" data-lang="en" aria-selected="false">EN — English</button></li>
+            <li role="none"><button type="button" role="option" data-lang="pt" aria-selected="false">PT — Português (BR)</button></li>
+            <li role="none"><button type="button" role="option" data-lang="de" aria-selected="false">DE — Deutsch</button></li>
+          </ul>
         </div>
         <a class="btn btn-wa nav-wa" data-wa aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 14.05c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.15-.2-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .4-.07.63.48.24.57.81 1.97.88 2.11.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.56.16.28.73 1.2 1.57 1.95 1.08.96 1.98 1.26 2.26 1.4.28.15.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.11.07.67-.17 1.35z"/></svg>
-          <span>WhatsApp</span>
+          <span data-i18n="navWa">WhatsApp</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menuOpen" aria-label="Abrir menú">
           <span></span>

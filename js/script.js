@@ -14,6 +14,23 @@ const ROOMS = [
   { id: "cuarto", devices: ["cpap", "ventilador", "tv", "luces"] },
 ];
 
+const CALC_PRESETS = [
+  { id: "basico", devices: ["router", "luces"] },
+  { id: "trabajo", devices: ["laptop", "router", "luces"] },
+  { id: "nevera", devices: ["nevera", "router", "luces"] },
+];
+
+const DEVICE_ICON_PATHS = {
+  tv: '<rect x="3" y="5" width="18" height="12" rx="1.6"/><path d="M8 21h8M12 17v4"/>',
+  router: '<rect x="3" y="11" width="18" height="7" rx="2"/><path d="M7 11V8M12 11V6M17 11V8"/><circle cx="7.5" cy="14.5" r="0.7" fill="currentColor" stroke="none"/>',
+  ventilador: '<circle cx="12" cy="11" r="2.2"/><path d="M12 8.8c1.8-3.6 5.4-2.6 5.2.2M12 13.2c-1.8 3.6-5.4 2.6-5.2-.2M14.2 11c3.6 1.8 2.6 5.4-.2 5.2M9.8 11c-3.6-1.8-2.6-5.4.2-5.2"/><path d="M12 13.4V20M9 20h6"/>',
+  luces: '<path d="M9 18h6M10.2 21h3.6"/><path d="M12 3.2a5.6 5.6 0 0 1 3.3 10.1c-.6.5-.9 1.2-.9 2.1H9.6c0-.9-.3-1.6-.9-2.1A5.6 5.6 0 0 1 12 3.2z"/>',
+  laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 18.5h19"/>',
+  pc: '<rect x="5" y="3.5" width="14" height="11" rx="1.5"/><path d="M8 19.5h8M12 14.5v5"/>',
+  nevera: '<rect x="6.5" y="2.5" width="11" height="19" rx="1.6"/><path d="M6.5 10h11M9.2 6.2v2.2M9.2 13v3.2"/>',
+  cpap: '<rect x="3" y="8" width="10" height="8" rx="2"/><path d="M13 12h3.4c1.8 0 3 1.1 3 2.8V18"/><circle cx="8" cy="12" r="1.4"/>',
+};
+
 const I18N = {
   es: {
     docTitle: "Deutschway — Tu casa nunca se apaga",
@@ -25,6 +42,7 @@ const I18N = {
     introPause: "Pausa",
     introResume: "Reanudar",
     introNext: "Siguiente →",
+    introCalc: "Ir a la calculadora ↓",
     introAria: "Historia visual: una estación portátil Deutschway recorre la casa y mantiene cada habitación encendida",
     introPresent: "Una estación de energía portátil.",
     introPresentSub: "Sin gasolina, sin ruido y con asa para llevarla a cualquier sitio.",
@@ -75,6 +93,10 @@ const I18N = {
     ariaFridge: "Nevera eficiente, 80 o 150 W",
     ariaCpap: "CPAP, 40 W",
     liveTitle: "Encendido ahora",
+    calcClear: "Limpiar",
+    presetLights: "Internet y luces",
+    presetWork: "Teletrabajo",
+    presetFridge: "Nevera + básico",
     liveTotal: "W en total",
     liveEmpty: "Ningún equipo encendido",
     hoursTitle: "¿Por cuántas horas?",
@@ -82,7 +104,11 @@ const I18N = {
     wattUnit: "W",
     resultEmpty: "Enciende al menos un equipo para ver tu recomendación",
     resultKicker: "Te recomendamos",
-    calcWa: "Cotizar este equipo por WhatsApp",
+    recDetails: "Ver detalles de este modelo ↓",
+    recForYou: "Recomendado para ti",
+    loadOf: "{w} W de {max} W",
+    removeDevice: "Quitar {name}",
+    calcWa: "Cotizar por WhatsApp",
     picksMore: "Ver horas de los 5 modelos",
     hoursFine: "Horas = (Wh × 0,85) ÷ watts. Estimado técnico: el consumo real cambia con el equipo y la temperatura.",
     picked: "Vas a alimentar: {list}.",
@@ -264,6 +290,7 @@ const I18N = {
     introPause: "Пауза",
     introResume: "Продолжить",
     introNext: "Далее →",
+    introCalc: "К калькулятору ↓",
     introAria: "Визуальная история: портативная станция Deutschway проходит по дому и держит каждую комнату включённой",
     introPresent: "Портативная электростанция.",
     introPresentSub: "Без бензина, без шума и с ручкой — можно носить куда угодно.",
@@ -314,6 +341,10 @@ const I18N = {
     ariaFridge: "Экономичный холодильник, 80 или 150 Вт",
     ariaCpap: "CPAP, 40 Вт",
     liveTitle: "Сейчас включено",
+    calcClear: "Очистить",
+    presetLights: "Интернет и свет",
+    presetWork: "Удалённая работа",
+    presetFridge: "Холодильник + базовое",
     liveTotal: "Вт всего",
     liveEmpty: "Ни один прибор не включён",
     hoursTitle: "На сколько часов?",
@@ -321,7 +352,11 @@ const I18N = {
     wattUnit: "Вт",
     resultEmpty: "Включите хотя бы один прибор, чтобы увидеть рекомендацию",
     resultKicker: "Мы рекомендуем",
-    calcWa: "Запросить цену этого комплекта в WhatsApp",
+    recDetails: "Смотреть эту модель ↓",
+    recForYou: "Рекомендуем вам",
+    loadOf: "{w} Вт из {max} Вт",
+    removeDevice: "Убрать {name}",
+    calcWa: "Запросить цену в WhatsApp",
     picksMore: "Смотреть часы всех 5 моделей",
     hoursFine: "Часы = (Вт·ч × 0,85) ÷ ватты. Техническая оценка: реальное потребление зависит от прибора и температуры.",
     picked: "Вы будете питать: {list}.",
@@ -503,6 +538,7 @@ const I18N = {
     introPause: "Пауза",
     introResume: "Продовжити",
     introNext: "Далі →",
+    introCalc: "До калькулятора ↓",
     introAria: "Візуальна історія: портативна станція Deutschway проходить домом і тримає кожну кімнату ввімкненою",
     introPresent: "Портативна електростанція.",
     introPresentSub: "Без бензину, без шуму і з ручкою — можна носити куди завгодно.",
@@ -553,6 +589,10 @@ const I18N = {
     ariaFridge: "Економний холодильник, 80 або 150 Вт",
     ariaCpap: "CPAP, 40 Вт",
     liveTitle: "Зараз увімкнено",
+    calcClear: "Очистити",
+    presetLights: "Інтернет і світло",
+    presetWork: "Віддалена робота",
+    presetFridge: "Холодильник + базове",
     liveTotal: "Вт загалом",
     liveEmpty: "Жоден прилад не ввімкнено",
     hoursTitle: "На скільки годин?",
@@ -560,7 +600,11 @@ const I18N = {
     wattUnit: "Вт",
     resultEmpty: "Увімкніть хоча б один прилад, щоб побачити рекомендацію",
     resultKicker: "Ми рекомендуємо",
-    calcWa: "Дізнатися ціну цього комплекту в WhatsApp",
+    recDetails: "Переглянути цю модель ↓",
+    recForYou: "Рекомендуємо вам",
+    loadOf: "{w} Вт із {max} Вт",
+    removeDevice: "Прибрати {name}",
+    calcWa: "Дізнатися ціну в WhatsApp",
     picksMore: "Дивитися години всіх 5 моделей",
     hoursFine: "Години = (Вт·год × 0,85) ÷ вати. Технічна оцінка: реальне споживання залежить від приладу і температури.",
     picked: "Ви живитимете: {list}.",
@@ -742,6 +786,7 @@ const I18N = {
     introPause: "Pause",
     introResume: "Resume",
     introNext: "Next →",
+    introCalc: "Go to the calculator ↓",
     introAria: "Visual story: a portable Deutschway station moves through the home and keeps every room powered",
     introPresent: "A portable power station.",
     introPresentSub: "No gasoline, no noise, and a handle so you can carry it anywhere.",
@@ -792,6 +837,10 @@ const I18N = {
     ariaFridge: "Efficient fridge, 80 or 150 W",
     ariaCpap: "CPAP, 40 W",
     liveTitle: "On right now",
+    calcClear: "Clear",
+    presetLights: "Internet and lights",
+    presetWork: "Remote work",
+    presetFridge: "Fridge + basics",
     liveTotal: "W total",
     liveEmpty: "No devices on",
     hoursTitle: "For how many hours?",
@@ -799,7 +848,11 @@ const I18N = {
     wattUnit: "W",
     resultEmpty: "Turn on at least one device to see your recommendation",
     resultKicker: "We recommend",
-    calcWa: "Quote this setup on WhatsApp",
+    recDetails: "See this model’s details ↓",
+    recForYou: "Recommended for you",
+    loadOf: "{w} W of {max} W",
+    removeDevice: "Remove {name}",
+    calcWa: "Quote on WhatsApp",
     picksMore: "See hours for all 5 models",
     hoursFine: "Hours = (Wh × 0.85) ÷ watts. Technical estimate: real usage changes with the device and the temperature.",
     picked: "You will power: {list}.",
@@ -981,6 +1034,7 @@ const I18N = {
     introPause: "Pausa",
     introResume: "Continuar",
     introNext: "Próximo →",
+    introCalc: "Ir para a calculadora ↓",
     introAria: "História visual: uma estação portátil Deutschway percorre a casa e mantém cada cômodo ligado",
     introPresent: "Uma estação de energia portátil.",
     introPresentSub: "Sem gasolina, sem ruído e com alça para levar a qualquer lugar.",
@@ -1031,6 +1085,10 @@ const I18N = {
     ariaFridge: "Geladeira eficiente, 80 ou 150 W",
     ariaCpap: "CPAP, 40 W",
     liveTitle: "Ligado agora",
+    calcClear: "Limpar",
+    presetLights: "Internet e luzes",
+    presetWork: "Home office",
+    presetFridge: "Geladeira + básico",
     liveTotal: "W no total",
     liveEmpty: "Nenhum aparelho ligado",
     hoursTitle: "Por quantas horas?",
@@ -1038,7 +1096,11 @@ const I18N = {
     wattUnit: "W",
     resultEmpty: "Ligue pelo menos um aparelho para ver a recomendação",
     resultKicker: "Recomendamos",
-    calcWa: "Pedir orçamento deste equipamento no WhatsApp",
+    recDetails: "Ver detalhes deste modelo ↓",
+    recForYou: "Recomendado para você",
+    loadOf: "{w} W de {max} W",
+    removeDevice: "Remover {name}",
+    calcWa: "Pedir orçamento no WhatsApp",
     picksMore: "Ver horas dos 5 modelos",
     hoursFine: "Horas = (Wh × 0,85) ÷ watts. Estimativa técnica: o consumo real muda com o aparelho e a temperatura.",
     picked: "Você vai alimentar: {list}.",
@@ -1220,6 +1282,7 @@ const I18N = {
     introPause: "Pause",
     introResume: "Weiter",
     introNext: "Weiter →",
+    introCalc: "Zum Rechner ↓",
     introAria: "Visuelle Geschichte: eine tragbare Deutschway-Station geht durchs Haus und hält jeden Raum am Laufen",
     introPresent: "Eine tragbare Powerstation.",
     introPresentSub: "Ohne Benzin, ohne Lärm und mit Griff — überallhin mitnehmbar.",
@@ -1270,6 +1333,10 @@ const I18N = {
     ariaFridge: "Sparsamer Kühlschrank, 80 oder 150 W",
     ariaCpap: "CPAP, 40 W",
     liveTitle: "Gerade eingeschaltet",
+    calcClear: "Leeren",
+    presetLights: "Internet und Licht",
+    presetWork: "Homeoffice",
+    presetFridge: "Kühlschrank + Basis",
     liveTotal: "W insgesamt",
     liveEmpty: "Kein Gerät eingeschaltet",
     hoursTitle: "Für wie viele Stunden?",
@@ -1277,7 +1344,11 @@ const I18N = {
     wattUnit: "W",
     resultEmpty: "Schalten Sie mindestens ein Gerät ein, um die Empfehlung zu sehen",
     resultKicker: "Wir empfehlen",
-    calcWa: "Dieses Paket per WhatsApp anfragen",
+    recDetails: "Details zu diesem Modell ↓",
+    recForYou: "Für Sie empfohlen",
+    loadOf: "{w} W von {max} W",
+    removeDevice: "{name} entfernen",
+    calcWa: "Per WhatsApp anfragen",
     picksMore: "Stunden aller 5 Modelle ansehen",
     hoursFine: "Stunden = (Wh × 0,85) ÷ Watt. Technische Schätzung: der echte Verbrauch ändert sich mit Gerät und Temperatur.",
     picked: "Sie versorgen: {list}.",
@@ -1748,6 +1819,7 @@ function renderProducts() {
     const copy = PRODUCT_I18N[product.id] || {};
     const card = document.createElement("article");
     card.className = "product-card";
+    card.id = `modelo-${product.id}`;
 
     const media = document.createElement("div");
     media.className = "product-media";
@@ -1757,7 +1829,7 @@ function renderProducts() {
     tag.textContent = t(copy.tag) || product.tag;
 
     const image = document.createElement("img");
-    image.src = product.image;
+    image.src = `${product.image}?v=ambar2`;
     image.alt = t(copy.alt) || product.imageAlt || product.name;
     image.width = 640;
     image.height = 400;
@@ -1901,6 +1973,35 @@ function applianceLabelWatts(item, on) {
   return wattLabel(item.watts);
 }
 
+function deviceIcon(id) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = DEVICE_ICON_PATHS[id] || "";
+  return svg;
+}
+
+function selectedDeviceIds() {
+  return [...document.querySelectorAll("#devices input:checked")].map((input) => input.value).sort();
+}
+
+function syncPresetButtons() {
+  const current = selectedDeviceIds().join(",");
+  document.querySelectorAll("#calc-presets [data-preset]").forEach((button) => {
+    const preset = CALC_PRESETS.find((item) => item.id === button.dataset.preset);
+    const match = Boolean(preset) && [...preset.devices].sort().join(",") === current;
+    button.classList.toggle("is-on", match);
+  });
+}
+
+function applyDeviceSet(ids) {
+  const wanted = new Set(ids);
+  document.querySelectorAll("#devices input").forEach((input) => {
+    input.checked = wanted.has(input.value);
+  });
+  updateCalculator();
+}
+
 function renderRoomDevices() {
   const list = document.querySelector("#room-devices");
   const room = ROOMS.find((item) => item.id === selectedRoom);
@@ -1917,11 +2018,22 @@ function renderRoomDevices() {
     button.className = `room-device${on ? " is-on" : ""}`;
     button.dataset.device = id;
     button.setAttribute("aria-pressed", on ? "true" : "false");
+    const icon = document.createElement("span");
+    icon.className = "room-device-icon";
+    icon.append(deviceIcon(id));
+    const copy = document.createElement("span");
+    copy.className = "room-device-copy";
     const name = document.createElement("span");
+    name.className = "room-device-name";
     name.textContent = deviceName(item);
     const watts = document.createElement("span");
+    watts.className = "room-device-watts";
     watts.textContent = applianceLabelWatts(item, on);
-    button.append(name, watts);
+    copy.append(name, watts);
+    const check = document.createElement("span");
+    check.className = "room-device-check";
+    check.setAttribute("aria-hidden", "true");
+    button.append(icon, copy, check);
     list.append(button);
   });
 }
@@ -2020,6 +2132,33 @@ function renderCalculator() {
     toggleDevice(button.dataset.device);
   });
 
+  document.querySelector("#live-list")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove-device]");
+    if (!button) return;
+    toggleDevice(button.dataset.removeDevice);
+  });
+
+  document.querySelector("#calc-clear")?.addEventListener("click", () => {
+    applyDeviceSet([]);
+  });
+
+  document.querySelector("#calc-presets")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-preset]");
+    if (!button) return;
+    const preset = CALC_PRESETS.find((item) => item.id === button.dataset.preset);
+    if (!preset) return;
+    applyDeviceSet(preset.devices);
+  });
+
+  document.querySelector("#rec-details")?.addEventListener("click", (event) => {
+    const href = event.currentTarget.getAttribute("href");
+    if (!href || href === "#productos") return;
+    const card = document.querySelector(href);
+    if (!card) return;
+    event.preventDefault();
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   fridgeControls?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-fridge-watts]");
     if (!button) return;
@@ -2042,8 +2181,14 @@ function renderCalculator() {
     updateCalculator();
   });
 
-  setRoom(selectedRoom);
-  updateCalculator();
+  const trabajo = CALC_PRESETS.find((item) => item.id === "trabajo");
+  if (trabajo) {
+    setRoom("oficina");
+    applyDeviceSet(trabajo.devices);
+  } else {
+    setRoom(selectedRoom);
+    updateCalculator();
+  }
 }
 
 function productFitsLoad(product, chosen, totalW) {
@@ -2095,17 +2240,24 @@ function updateCalculator() {
     } else {
       chosen.forEach((item) => {
         const row = document.createElement("li");
+        row.className = "live-chip";
         const name = document.createElement("span");
-        name.textContent = item.name;
-        const watts = document.createElement("span");
-        watts.textContent = wattLabel(item.watts);
-        row.append(name, watts);
+        name.className = "live-chip-name";
+        name.textContent = `${item.name} · ${wattLabel(item.watts)}`;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "live-chip-remove";
+        remove.dataset.removeDevice = item.id;
+        remove.setAttribute("aria-label", t("removeDevice", { name: item.name }));
+        remove.textContent = "×";
+        row.append(name, remove);
         liveList.append(row);
       });
     }
   }
 
   renderRoomDevices();
+  syncPresetButtons();
 
   const ranked = PRODUCTS.map((product) => {
     const hours = runtimeHours(product, totalW);
@@ -2182,6 +2334,36 @@ function updateCalculator() {
       recName.textContent = t("recNone");
       recHours.textContent = t("recNoneHint");
       recMeta.textContent = t("recNoneMeta", { w: totalW });
+    }
+  }
+
+  const recDetails = document.querySelector("#rec-details");
+  if (recDetails) {
+    if (recommended) {
+      recDetails.hidden = false;
+      recDetails.href = `#modelo-${recommended.id}`;
+    } else {
+      recDetails.hidden = true;
+      recDetails.href = "#productos";
+    }
+  }
+
+  const recBadge = document.querySelector("#rec-badge");
+  if (recBadge) recBadge.hidden = !recommended;
+
+  const powerMeter = document.querySelector("#power-meter");
+  const powerLabel = document.querySelector("#power-label");
+  const powerFill = document.querySelector("#power-fill");
+  if (powerMeter && powerLabel && powerFill) {
+    if (recommended && totalW > 0) {
+      const pct = Math.min(100, (totalW / recommended.outputW) * 100);
+      powerMeter.hidden = false;
+      powerFill.style.width = `${pct}%`;
+      powerLabel.textContent = t("loadOf", { w: totalW, max: recommended.outputW });
+    } else {
+      powerMeter.hidden = true;
+      powerFill.style.width = "0%";
+      powerLabel.textContent = "";
     }
   }
 
@@ -2362,6 +2544,7 @@ function initIntro() {
   const bar = document.querySelector("#dw-intro-bar");
   const caption = document.querySelector("#dw-intro-caption");
   const sub = document.querySelector("#dw-intro-sub");
+  const calcBtn = document.querySelector("#dw-intro-calc");
   if (!overlay || !skip) return;
 
   const KEY = "dw_intro_seen";
@@ -2419,12 +2602,17 @@ function initIntro() {
     overlay.classList.add(`is-${name}`);
     const [title, line] = sceneCopy(name);
     setCopy(t(title), t(line));
+    if (calcBtn) {
+      calcBtn.hidden = name !== "close";
+      calcBtn.textContent = t("introCalc");
+    }
   };
 
   const syncCopy = () => {
     if (skip) skip.textContent = t("introSkip");
     if (pauseBtn) pauseBtn.textContent = paused ? t("introResume") : t("introPause");
     if (nextBtn) nextBtn.textContent = t("introNext");
+    if (calcBtn) calcBtn.textContent = t("introCalc");
     if (playing) {
       const [title, line] = sceneCopy(currentScene);
       setCopy(t(title), t(line));
@@ -2490,7 +2678,15 @@ function initIntro() {
       overlay.hidden = true;
       overlay.classList.remove("is-open", "is-leaving", ...SCENE_CLASSES);
       setCopy("", "");
+      if (calcBtn) calcBtn.hidden = true;
       if (bar) bar.style.width = "";
+    }, FADE_MS);
+  };
+
+  const closeIntroToCalc = () => {
+    closeIntro();
+    window.setTimeout(() => {
+      document.querySelector("#calculadora")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, FADE_MS);
   };
 
@@ -2506,6 +2702,10 @@ function initIntro() {
     if (pauseBtn) pauseBtn.textContent = t("introPause");
     if (skip) skip.textContent = t("introSkip");
     if (nextBtn) nextBtn.textContent = t("introNext");
+    if (calcBtn) {
+      calcBtn.hidden = true;
+      calcBtn.textContent = t("introCalc");
+    }
     document.body.classList.add("dw-intro-open");
     document.documentElement.classList.add("dw-intro-boot");
     scheduleFrom(0);
@@ -2533,6 +2733,7 @@ function initIntro() {
   };
 
   skip.addEventListener("click", closeIntro);
+  calcBtn?.addEventListener("click", closeIntroToCalc);
   pauseBtn?.addEventListener("click", () => setPaused(!paused));
   nextBtn?.addEventListener("click", goNext);
   document.querySelector("#intro-replay")?.addEventListener("click", playIntro);
